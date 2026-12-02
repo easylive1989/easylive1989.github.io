@@ -24,12 +24,28 @@ const iso = (d) => d.toISOString().replace(/\.\d{3}Z$/, 'Z');
 const get = (token, url) =>
   fetch(url, { headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` } });
 
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// GoatCounter now and then answers a stats request with 404 {"error":"not found"} although the key and the request are
+// fine: it happened on the runs where the key had not been used for over a day (GoatCounter records a key's last use
+// at most once a day, on the first request after that), and the same request asked again a few minutes later worked.
+// So a 404 or a 5xx is asked again a few times before it counts as a failure.
+const RETRIES = 3;
+const RETRY_MS = 10_000;
+
 async function api(token, page, start, end, extra = {}) {
   const q = new URLSearchParams({ start: iso(start), end: iso(end), ...extra });
   const url = `/api/v0/stats/${page}?${q}`;
-  const res = await get(token, `${SITE}${url}`);
-  if (!res.ok) throw new Error(`GoatCounter ${url}: HTTP ${res.status} ${(await res.text()).slice(0, 200)}`);
-  return res.json();
+  for (let attempt = 1; ; attempt++) {
+    const res = await get(token, `${SITE}${url}`);
+    if (res.ok) return res.json();
+    const message = `GoatCounter ${url}: HTTP ${res.status} ${(await res.text()).slice(0, 200)}`;
+    if (attempt > RETRIES || !(res.status === 404 || res.status === 429 || res.status >= 500)) {
+      throw new Error(attempt > 1 ? `${message}（試了 ${attempt} 次）` : message);
+    }
+    console.warn(`${message}; asking again in ${(RETRY_MS * attempt) / 1000}s`);
+    await sleep(RETRY_MS * attempt);
+  }
 }
 
 /** Whether the key itself works, for an error message: only the status, never the account's details. */
@@ -92,6 +108,9 @@ async function main() {
   const start = taipeiDayStart(now, 1);
   const end = taipeiDayStart(now, 0);
   const before = taipeiDayStart(now, 2);
+
+  // a first request that only uses the key, so the once-a-day bookkeeping on it happens before the stats are asked for
+  await checkToken(token);
 
   let total;
   try {
