@@ -3,6 +3,8 @@ import DeskLayout from '../../layouts/DeskLayout.astro';
 import Body from '../../components/Body.astro';
 import '../../styles/prose.css';
 import { getAllNotes, getNoteBodies, getNoteContent } from '../../lib/data';
+import { loadConfig } from '../../lib/config';
+import { blogPosting, breadcrumbs } from '../../lib/structuredData';
 
 // One of the 碎碎念, as a page of its own: where 所有文章 leads, and where a search engine or a shared link lands.
 export async function getStaticPaths() {
@@ -16,6 +18,15 @@ const content = await getNoteContent(note.id);
 const description = content.excerpt() || `碎碎念：${note.title}`;
 const ogImage = content.firstImage ?? undefined;
 const BASE = import.meta.env.BASE_URL;
+const config = loadConfig();
+const path = `${BASE}notes/${note.id}/`;
+const schema = [
+  blogPosting(config, {
+    path, title: note.title, description, image: ogImage,
+    published: note.createdTime, modified: note.lastEditedTime, section: '碎碎念',
+  }),
+  breadcrumbs(config, [['所有文章', BASE], [note.title, path]]),
+];
 
 function fmtDate(iso: string): string {
   const d = new Date(iso);
@@ -28,6 +39,7 @@ function fmtDate(iso: string): string {
   description={description}
   ogImage={ogImage}
   article={{ published: note.createdTime, modified: note.lastEditedTime, section: '碎碎念' }}
+  schema={schema}
   width="reading"
   tab="archive"
 >

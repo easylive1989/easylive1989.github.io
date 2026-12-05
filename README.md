@@ -19,6 +19,7 @@ https://paul-learning.dev
   - 文章列表每篇標題前有一張封面：文章開頭（任何文字之前）的那張首圖，build 時縮成小 WebP，平常淡成水墨色、指到才恢復顏色；開頭沒有圖的文章和碎碎念用一塊淡墨暈染加小紅印代替（`leadImage` 在 `src/lib/think-markdown.mjs`，`coverOf` 在 `src/lib/think.ts`）。手機上封面移到每列右邊
   - 山水跟著台中的天氣變：晴、多雲、霧、雨、雷雨、夜晚（`src/layouts/weather.js`，向 Open-Meteo 查，免金鑰；結果在瀏覽器存半小時）。查天氣時訪客的 IP 會被 Open-Meteo 看到
   - 「關於我」用推進山水轉場（`src/layouts/deskFx.js`）
+- **SEO**: 每頁的 title、description、canonical、Open Graph 在 `src/components/SiteHead.astro`；結構化資料（JSON-LD：WebSite、Person、BlogPosting、CollectionPage、ProfilePage、BreadcrumbList）在 `src/lib/structuredData.ts`；sitemap 每頁帶 `<lastmod>`（文章最後修改時間，列表頁取裡面最新的一篇，`src/lib/lastmod.mjs`）
 - **部署**: GitHub Pages
   - 部署成功後，`.github/workflows/medium.yml` 把新文章送到 Medium（`scripts/publish-medium.mjs`，Medium 用的 HTML 在 `scripts/medium-html.mjs`）：
     `medium-published.json` 沒列到的文章就是新的，送出後 workflow 把清單 commit 回 master，重 build 不會重發。第一次執行只把現有文章記進清單、不發。

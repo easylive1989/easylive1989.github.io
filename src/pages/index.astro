@@ -8,9 +8,10 @@ const categories = await getAllCategories();
 const notes = await getAllNotes();
 const bodies = await getNoteBodies();
 // The site opens on 所有文章: its title is the blog's name alone, its description says what the whole site holds
+const lastmod = [...articles, ...notes].map((a) => a.lastEditedTime).sort().at(-1);
 const description = `保羅的學習筆記：Flutter、自動化測試與軟體開發的技術筆記，共 ${articles.length + notes.length} 篇文章，分成${categories.map((c) => c.name).join('、')}${notes.length ? '與碎碎念' : ''}；也有讀過的書和讀書筆記。`;
 ---
 
-<DeskLayout description={description} width="reading" tab="archive">
+<DeskLayout description={description} lastmod={lastmod} width="reading" tab="archive">
   <ArchiveView articles={articles} allCategories={categories} notes={notes.map((n) => ({ ...n, hasBody: bodies.has(n.id) }))} />
 </DeskLayout>
