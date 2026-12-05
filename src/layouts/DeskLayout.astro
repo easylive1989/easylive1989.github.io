@@ -14,6 +14,9 @@ interface Props {
   ogImage?: string;
   /** An article's dates and category, for link previews (SiteHead). */
   article?: { published: string; modified?: string; section?: string };
+  /** Structured data and the sitemap date for the page (SiteHead). */
+  schema?: Record<string, unknown>[];
+  lastmod?: string;
   /** The tab this page sits under, lit in the masthead. */
   tab: Tab;
   /** `wide` gives a page more room than a reading column. */
@@ -29,14 +32,14 @@ const TABS: [Tab, string, string][] = [
   ['archive', '所有文章', `${BASE}`],
   ['about', '關於我', `${BASE}about/`],
 ];
-const { title, description, ogImage, article, tab, width = 'reading', bodyClass, landscape = 'far' } = Astro.props;
+const { title, description, ogImage, article, schema, lastmod, tab, width = 'reading', bodyClass, landscape = 'far' } = Astro.props;
 const tabIndex = TABS.findIndex(([id]) => id === tab);
 ---
 
 <!doctype html>
 <html lang="zh-TW">
   <head>
-    <SiteHead title={title} siteTitle={BLOG} description={description} ogImage={ogImage} article={article} />
+    <SiteHead title={title} siteTitle={BLOG} description={description} ogImage={ogImage} article={article} schema={schema} lastmod={lastmod} />
     <!-- Arriving through one of the blog's transitions (deskFx.js): the page that started it left a note saying which,
          read before the first paint so the page can begin where the transition left off -->
     <!-- Taichung's weather as last looked up (weather.js keeps it for half an hour), set before the first paint so the sky does

@@ -1,5 +1,7 @@
 ---
 import { loadConfig } from '../lib/config';
+import { jsonLd } from '../lib/structuredData';
+import { recordLastmod } from '../lib/lastmod.mjs';
 
 interface Props {
   /** Page-specific title; the site's name is appended unless it is the site's name itself. */
@@ -11,11 +13,15 @@ interface Props {
   ogImage?: string;
   /** For an article: when it was written and last changed, and the category it sits under. */
   article?: { published: string; modified?: string; section?: string };
+  /** What the page is, for search engines (src/lib/structuredData.ts); the blog and its author are always added. */
+  schema?: Record<string, unknown>[];
+  /** When the page last changed, for the sitemap; an article's own date is used when this is left out. */
+  lastmod?: string;
 }
 
 const config = loadConfig();
 const BASE = import.meta.env.BASE_URL;
-const { siteTitle = config.site.title, description = config.site.description, ogImage, article } = Astro.props;
+const { siteTitle = config.site.title, description = config.site.description, ogImage, article, schema = [] } = Astro.props;
 const title = Astro.props.title ?? siteTitle;
 // Three voices (desk.css): LXGW WenKai TC, a brush-written 楷, for the blog's name; Noto Serif TC (300 is the ink study's
 // headings) with Source Serif 4 for the Latin, for reading and headings; Noto Sans TC for the chrome (tabs, chips, dates)
@@ -26,6 +32,7 @@ const canonicalUrl = new URL(Astro.url.pathname, config.site.url);
 const image = new URL(ogImage ?? `${BASE}${config.author.avatar}`, config.site.url).href;
 // a picture of the page's own shows large in a preview; the portrait stays a small square beside the title
 const twitterCard = ogImage ? 'summary_large_image' : 'summary';
+recordLastmod(canonicalUrl.href, Astro.props.lastmod ?? article?.modified ?? article?.published);
 ---
 
 <meta charset="utf-8" />
@@ -35,6 +42,8 @@ const twitterCard = ogImage ? 'summary_large_image' : 'summary';
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{pageTitle}</title>
 <meta name="description" content={description} />
+<!-- Search results may show a page's picture large, and its snippet and video previews at any length -->
+<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 <link rel="icon" type="image/x-icon" href={`${BASE}favicon.ico`} />
 <link rel="icon" type="image/png" sizes="32x32" href={`${BASE}favicon-32x32.png`} />
 <link rel="icon" type="image/png" sizes="16x16" href={`${BASE}favicon-16x16.png`} />
@@ -53,6 +62,7 @@ const twitterCard = ogImage ? 'summary_large_image' : 'summary';
 <meta property="og:locale" content="zh_TW" />
 <meta property="og:url" content={canonicalUrl.href} />
 <meta property="og:image" content={image} />
+<meta property="og:image:alt" content={ogImage ? title : config.author.name} />
 {article && (
   <>
     <meta property="article:published_time" content={article.published} />
@@ -67,6 +77,8 @@ const twitterCard = ogImage ? 'summary_large_image' : 'summary';
 <meta name="twitter:title" content={pageTitle} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={image} />
+
+<script type="application/ld+json" set:html={jsonLd(config, schema)} />
 
 <!-- Cloudflare Web Analytics -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3c65582aa3704510be97c0638201eaa0"}'></script>

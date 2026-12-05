@@ -2,15 +2,17 @@
 import DeskLayout from '../layouts/DeskLayout.astro';
 import { loadConfig } from '../lib/config';
 import { MY_BOOK, IRONMAN, TALKS, channels } from '../lib/profile';
+import { breadcrumbs, profilePage } from '../lib/structuredData';
 
 // Who Paul is: his portrait in the moon gate, then the book he wrote, his Ironman runs and his talks, and where to find him. The landscape behind is pushed in (Landscape.astro `near`): 推進山水 ends here.
 const config = loadConfig();
 const BASE = import.meta.env.BASE_URL;
 const runs = [...IRONMAN].reverse(); // newest first
+const schema = [profilePage(config, `${BASE}about/`), breadcrumbs(config, [['所有文章', BASE], ['關於我', `${BASE}about/`]])];
 const away = (url: string) => (url.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener' });
 ---
 
-<DeskLayout title="關於我" description={config.author.bio} width="reading" tab="about" landscape="near">
+<DeskLayout title="關於我" description={config.author.bio} schema={schema} width="reading" tab="about" landscape="near">
   <article class="about">
     <header class="ab-hero">
       <div class="ab-gate">

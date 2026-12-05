@@ -44,7 +44,7 @@ export interface ArticleWithContent {
 export async function getArticle(catSlug: string, articleId: string): Promise<ArticleWithContent | null> {
   const article = (await getAllArticles()).find((a) => a.id === articleId);
   if (!article || categorySlug(article.category) !== catSlug) return null;
-  return { article, content: await drawThink((await thinkArticleBody(article.id)) ?? ''), categorySlug: catSlug, categoryName: article.category };
+  return { article, content: await drawThink((await thinkArticleBody(article.id)) ?? '', article.title), categorySlug: catSlug, categoryName: article.category };
 }
 
 // ─────────────────────────────────────────────────────────────────
@@ -66,7 +66,8 @@ export function getNoteBodies(): Promise<Map<string, string>> {
 
 /** One note's body, drawn: its pictures downloaded and pointed at their local copies. */
 export async function getNoteContent(noteId: string): Promise<Content> {
-  return drawThink((await getNoteBodies()).get(noteId) ?? '');
+  const title = (await getAllNotes()).find((n) => n.id === noteId)?.title;
+  return drawThink((await getNoteBodies()).get(noteId) ?? '', title);
 }
 
 export async function getAllArticlesForStaticPaths(): Promise<{ categorySlug: string; articleId: string }[]> {

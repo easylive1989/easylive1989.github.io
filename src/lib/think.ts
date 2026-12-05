@@ -180,8 +180,11 @@ async function highlight(code: string, lang: string): Promise<string> {
   return codeToHtml(code, { lang: known, theme: 'github-dark' });
 }
 
-/** a page's markdown drawn as the blog's HTML, its pictures and videos downloaded */
-export async function drawThink(markdown: string): Promise<Content> {
+/**
+ * a page's markdown drawn as the blog's HTML, its pictures and videos downloaded; `title` names the page in the alt text of
+ * a picture its markdown gives none, so that search engines and screen readers know at least where it is from
+ */
+export async function drawThink(markdown: string, title = ''): Promise<Content> {
   const { hrefs } = await load();
   const BASE = (import.meta.env?.BASE_URL ?? '/').replace(/\/$/, '');
   let firstImage: string | null = null;
@@ -203,7 +206,7 @@ export async function drawThink(markdown: string): Promise<Content> {
       const srcset = out.variants.length > 1 ? out.variants.map((v) => `${BASE}${v.src} ${v.width}w`).join(', ') : '';
       extra = `${srcset ? ` srcset="${attr(srcset)}" sizes="${IMAGE_SIZES}"` : ''}${out.width ? ` width="${out.width}" height="${out.height}"` : ''}`;
     } else if (!/^https?:\/\//.test(src)) return '';
-    return `<figure><img src="${attr(url)}"${extra} alt="${attr(alt || 'Article image')}" loading="lazy" decoding="async" />${alt ? `<figcaption>${attr(alt)}</figcaption>` : ''}</figure>`;
+    return `<figure><img src="${attr(url)}"${extra} alt="${attr(alt || (title ? `〈${title}〉的配圖` : ''))}" loading="lazy" decoding="async" />${alt ? `<figcaption>${attr(alt)}</figcaption>` : ''}</figure>`;
   };
   // a bookmark's picture is drawn at most 220px wide (prose.css)
   const picture = async (src: string) => {

@@ -9,6 +9,7 @@ import {
   getArticlesByCategory,
 } from '../../lib/data';
 import { categorySlug } from '../../lib/category';
+import { blogPosting, breadcrumbs } from '../../lib/structuredData';
 
 export async function getStaticPaths() {
   const paths = await getAllArticlesForStaticPaths();
@@ -46,6 +47,14 @@ const config = loadConfig();
 const BASE = import.meta.env.BASE_URL;
 const articleUrl = (id: string) => `${BASE}${catSlug}/${id}/`;
 const threadsUrl = config.author.links.find((l) => l.type === 'threads')?.url ?? '#';
+const path = articleUrl(article.id);
+const schema = [
+  blogPosting(config, {
+    path, title: article.title, description, image: ogImage,
+    published: article.createdTime, modified: article.lastEditedTime, section: categoryName,
+  }),
+  breadcrumbs(config, [['所有文章', BASE], [categoryName, `${BASE}${catSlug}/`], [article.title, path]]),
+];
 ---
 
 <DeskLayout
@@ -53,6 +62,7 @@ const threadsUrl = config.author.links.find((l) => l.type === 'threads')?.url ??
   description={description}
   ogImage={ogImage}
   article={{ published: article.createdTime, modified: article.lastEditedTime, section: categoryName }}
+  schema={schema}
   width="reading"
   tab="archive"
 >
@@ -130,15 +140,6 @@ const threadsUrl = config.author.links.find((l) => l.type === 'threads')?.url ??
       </a>
     ) : <div class="pn-empty"></div>}
   </nav>
-
-  <script type="application/ld+json" set:html={JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    "headline": article.title,
-    "datePublished": article.createdTime,
-    "author": { "@type": "Person", "name": config.author.name },
-    "publisher": { "@type": "Organization", "name": config.site.title },
-  })} />
 
   <script is:inline>
     (function () {
