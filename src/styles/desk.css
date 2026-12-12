@@ -103,6 +103,7 @@ html {
   overflow: hidden;
   pointer-events: none;
   container-type: inline-size; /* the 小書齋 sizes itself by the scene's width (cqw), as the hills do */
+  background: var(--paper-sky);
 }
 .ink-land svg {
   position: absolute;
@@ -110,6 +111,65 @@ html {
   width: 100%;
   height: 100%;
   transform-origin: 80% 46%;
+  overflow: visible; /* the sheets run on past the scene's edges, so drifting never opens a gap */
+}
+
+/* — 剪紙 by the hour: the sky and each sheet's paper change with Taipei's time of day (html[data-tod], set in DeskLayout's
+     head): 清晨 dawn 5–8, 白天 day 8–16, 黃昏 dusk 16–19, 夜晚 night 19–5. Without it, dusk. Every sky ends in the plaster at the
+     scene's foot, so the page's words below are always on plaster. — */
+:root {
+  --paper-mist: #efdccb;
+  --paper-sky: linear-gradient(#b4aec8 0%, #cdbccb 30%, #e9c9b4 58%, #efdccb 78%, #f2f0eb 100%);
+  --paper-far-1: #aaa3bf; --paper-far-2: #a39cb8; --paper-far-3: #8f88a6; --paper-far-edge: #d9d0e4;
+  --paper-cloud: #ecdfe2; --paper-sun: #e8834f;
+  --paper-mid: #6c6684; --paper-mid-edge: #b7afcb;
+  --paper-near: #47435c; --paper-near-edge: #7a7494;
+  --paper-pine: #2b2839; --paper-pine-leaf: #353247; --paper-pine-vein: #57526c;
+}
+html[data-tod="dawn"] {
+  --paper-mist: #f5e3d4;
+  --paper-sky: linear-gradient(#c6c4da 0%, #dccfdc 32%, #f3d6cb 60%, #f5e3d4 80%, #f2f0eb 100%);
+  --paper-far-1: #c3bdd2; --paper-far-2: #bdb6cc; --paper-far-3: #aca4c0; --paper-far-edge: #ece5f0;
+  --paper-cloud: #f8ebe8; --paper-sun: #f19a72;
+  --paper-mid: #8e87a5; --paper-mid-edge: #d3cbe0;
+  --paper-near: #625c7a; --paper-near-edge: #958fac;
+  --paper-pine: #3d3950; --paper-pine-leaf: #48435d; --paper-pine-vein: #6d6884;
+}
+html[data-tod="day"] {
+  --paper-mist: #f0efea;
+  --paper-sky: linear-gradient(#c5d3dc 0%, #d8e1e4 34%, #e8ebe7 64%, #f0efea 84%, #f2f0eb 100%);
+  --paper-far-1: #c6ced2; --paper-far-2: #bfc8cb; --paper-far-3: #adb8bd; --paper-far-edge: #eef2f2;
+  --paper-cloud: #fbfbf8; --paper-sun: #c8402f;
+  --paper-mid: #8c989f; --paper-mid-edge: #d6dee1;
+  --paper-near: #63707a; --paper-near-edge: #95a1a9;
+  --paper-pine: #3a434a; --paper-pine-leaf: #46515a; --paper-pine-vein: #6a7680;
+}
+html[data-tod="night"] {
+  --paper-mist: #c2bac3;
+  --paper-sky: linear-gradient(#4a4764 0%, #5d5878 30%, #7d7591 58%, #b8b0bb 82%, #f2f0eb 100%);
+  --paper-far-1: #5f5a79; --paper-far-2: #5a5573; --paper-far-3: #4f4a69; --paper-far-edge: #8a84a6;
+  --paper-cloud: #8e88a3; --paper-sun: #e8834f;
+  --paper-mid: #3e3a55; --paper-mid-edge: #6f6990;
+  --paper-near: #2c293d; --paper-near-edge: #555070;
+  --paper-pine: #1b1926; --paper-pine-leaf: #232031; --paper-pine-vein: #3f3b55;
+}
+.ink-land .t-stars { display: none; }
+.ink-land .t-stars circle { animation: paper-twinkle 3.2s ease-in-out infinite alternate; }
+.ink-land .t-stars circle:nth-child(3n) { animation-duration: 4.1s; animation-delay: -1.3s; }
+.ink-land .t-stars circle:nth-child(3n + 1) { animation-duration: 2.6s; animation-delay: -0.7s; }
+@keyframes paper-twinkle { from { opacity: 0.25; } to { opacity: 0.95; } }
+/* the night: stars and the moon instead of the sun, the study's lamp lit, the blog's name pale against the dark sky */
+html[data-tod="night"]:not([data-weather="rain"], [data-weather="storm"], [data-weather="fog"]) .ink-land :is(.t-stars, .w-moon) { display: inline; }
+html[data-tod="night"] .ink-land :is(.w-sun, .w-birds) { display: none; }
+html[data-tod="night"] .ink-land .l-study .w-lamp { display: inline; }
+@media (min-width: 641px) {
+  html[data-tod="night"] .blog-head:not(.is-stuck) .blog-brand { color: #f2f0eb; }
+}
+/* pushed in on the about page, the nearer sheets thin out so the name over them stays legible; at night the name is pale */
+.ink-land.is-near :is(.l-mid, .l-near, .l-pine) { opacity: 0.5; }
+.zoom-fx .ink-land :is(.l-mid, .l-near, .l-pine) { transition: transform 1.3s cubic-bezier(0.5, 0, 0.4, 1), opacity 1.3s ease; }
+@media (min-width: 641px) {
+  html[data-tod="night"] .ab-who :is(h1, p) { color: #f2f0eb; }
 }
 .ink-land .l-mist {
   position: absolute;
@@ -120,9 +180,14 @@ html {
   background: linear-gradient(rgba(242, 240, 235, 0), var(--plaster));
 }
 .ink-land.is-near .l-far { transform: scale(1.5); }
-.ink-land.is-near .l-sun { transform: scale(2); }
+.ink-land.is-near :is(.l-sun, .l-cloud) { transform: scale(2); }
 .ink-land.is-near .l-mid { transform: scale(2.1); }
-.ink-land.is-near .l-near { transform: scale(3.4) translateY(9%); }
+.ink-land.is-near :is(.l-near, .l-pine) { transform: scale(3.4) translateY(9%); }
+/* 剪紙: the sheets drift and lean with the pointer (paperDrift.js sets each one's `translate`, apart from the zoom's `transform`) */
+.ink-land :is(.l-far, .l-cloud, .l-sun, .l-mid, .l-near, .l-pine, .l-study) { will-change: translate; }
+/* the pine on the rock sways from its root */
+.ink-land .l-pine .p-sway { transform-box: view-box; transform-origin: 1252px 424px; animation: paper-sway 7s ease-in-out infinite alternate; }
+@keyframes paper-sway { from { transform: rotate(-1.4deg); } to { transform: rotate(1.2deg); } }
 /* 小書齋: half in a drift of mist at the foot of the far hills, on the scene's waterline, in the margin left of the page's words (the column is 1034px wide), beside 每季落筆.
    It grows and shrinks with the hills: they are a 1440-wide scene (xMaxYMax slice), drawn at full size up to 1440px and
    scaled by width/1440 past it, so the 小書齋 is 180px wide at 1440 and 12.5% of the scene's width past it, and its
@@ -440,7 +505,7 @@ html[data-arrive="zoom"] .desk-page > :not(.ink-land, .blog-head) { animation: d
   .blog-tabs a { padding: 0 8px; }
   .desk-main { padding: 28px 16px 0; }
   /* the landscape smaller and under the masthead, so the whole scene, sun and all, fits above the page's words instead of behind them */
-  .ink-land { top: 96px; height: 220px; }
+  .ink-land { top: 96px; height: 220px; -webkit-mask-image: linear-gradient(transparent, #000 36px); mask-image: linear-gradient(transparent, #000 36px); }
   .ink-land .l-mist { height: 60px; }
   .desk-top { right: 16px; bottom: 16px; }
 }
@@ -448,7 +513,7 @@ html[data-arrive="zoom"] .desk-page > :not(.ink-land, .blog-head) { animation: d
 @media (prefers-reduced-motion: reduce) {
   .desk-top { transition: none; }
   .blog-head, .blog-brand, .blog-tabs, .blog-tabs-ink, .blog-tabs a, .blog-rss { transition: none; }
-  .ink-land :is(.w-cloud, .w-fog i) { animation: none; }
+  .ink-land :is(.w-cloud, .w-fog i, .l-pine .p-sway, .t-stars circle) { animation: none; }
   .ink-land .w-rain i { animation: none; opacity: 0.6; transform: translateY(var(--y, 140px)) rotate(12deg); }
   .ink-land .w-rain i:nth-child(3n) { --y: 260px; }
   .ink-land .w-rain i:nth-child(3n + 1) { --y: 50px; }
