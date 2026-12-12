@@ -186,11 +186,9 @@ html[data-tod="night"] .ink-land .l-study .w-lamp { display: inline; }
 .ink-land.is-near :is(.l-sun, .l-cloud) { transform: scale(2); }
 .ink-land.is-near .l-mid { transform: scale(2.1); }
 .ink-land.is-near :is(.l-near, .l-pine) { transform: scale(3.4) translateY(9%); }
-/* 剪紙: the sheets drift and lean with the pointer (paperDrift.js sets each one's `translate`, apart from the zoom's `transform`) */
-.ink-land :is(.l-far, .l-cloud, .l-sun, .l-mid, .l-near, .l-pine, .l-study) { will-change: translate; }
-/* the pine on the rock sways from its root */
-.ink-land .l-pine .p-sway { transform-box: view-box; transform-origin: 1252px 424px; animation: paper-sway 7s ease-in-out infinite alternate; }
-@keyframes paper-sway { from { transform: rotate(-1.4deg); } to { transform: rotate(1.2deg); } }
+/* 剪紙: only the clouds move, drifting slowly back and forth across the sky */
+.ink-land .l-cloud { will-change: translate; animation: paper-cloud 36s ease-in-out infinite alternate; }
+@keyframes paper-cloud { from { translate: -80px 0; } to { translate: 80px 0; } }
 /* 小書齋: half in a drift of mist at the foot of the far hills, on the scene's waterline, in the margin left of the page's words (the column is 1034px wide), beside 每季落筆.
    It grows and shrinks with the hills: they are a 1440-wide scene (xMaxYMax slice), drawn at full size up to 1440px and
    scaled by width/1440 past it, so the 小書齋 is 180px wide at 1440 and 12.5% of the scene's width past it, and its
@@ -516,7 +514,7 @@ html[data-arrive="zoom"] .desk-page > :not(.ink-land, .blog-head) { animation: d
 @media (prefers-reduced-motion: reduce) {
   .desk-top { transition: none; }
   .blog-head, .blog-brand, .blog-tabs, .blog-tabs-ink, .blog-tabs a, .blog-rss { transition: none; }
-  .ink-land :is(.w-cloud, .w-fog i, .l-pine .p-sway, .t-stars circle) { animation: none; }
+  .ink-land :is(.w-cloud, .w-fog i, .l-cloud, .t-stars circle) { animation: none; }
   .ink-land .w-rain i { animation: none; opacity: 0.6; transform: translateY(var(--y, 140px)) rotate(12deg); }
   .ink-land .w-rain i:nth-child(3n) { --y: 260px; }
   .ink-land .w-rain i:nth-child(3n + 1) { --y: 50px; }

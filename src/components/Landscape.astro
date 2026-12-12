@@ -3,8 +3,8 @@
  * The landscape across the top of every blog page, in cut paper (剪紙): far peaks pale, strips of cloud, the red sun with its
  * birds, a range of steep peaks with pines on their tops, and a near rock with a pine leaning out of it. Each is a sheet of paper
  * in the ink study's greys, cut clean along its ridge, a little lighter at the cut edge, and casting a soft shadow on the sheet
- * behind it; each fades into the mist below so the page's words stay on plaster. The sheets drift a little, each at its own pace,
- * and lean with the pointer, the nearer the more (paperDrift.js); the pine on the rock sways. `near` is the same scene
+ * behind it; each fades into the mist below so the page's words stay on plaster. Only the clouds move, drifting slowly
+ * (desk.css). Its colours follow Taipei's time of day (desk.css html[data-tod]). `near` is the same scene
  * with the camera pushed in: the about page's view. The 推進山水 transition (deskFx.js) moves the layers from one to the other,
  * so the two pages join up. Over it hangs Taichung's weather: clear, cloudy, fog, rain, a thunderstorm, or night.
  */
@@ -197,9 +197,9 @@ const rain = Array.from({ length: 58 }, (_, i) => ({
       <path d="M980 520 C1008 474 1038 442 1078 436 C1110 432 1122 460 1150 456 C1190 450 1210 420 1250 418 C1300 416 1322 452 1360 450 C1400 448 1420 430 1440 428 C1470 426 1500 428 1540 432" fill="none" style="stroke: var(--paper-near-edge)" stroke-width="1.6" stroke-opacity="0.8"></path>
     </g>
   </svg>
-  <!-- the pine leaning out from the rock, cut from the darkest paper; it sways a little (desk.css) -->
+  <!-- the pine leaning out from the rock, cut from the darkest paper -->
   <svg class="l-pine" viewBox="0 0 1440 520" preserveAspectRatio="xMaxYMax slice">
-    <g class="p-sway" filter="url(#paper-near)">
+    <g filter="url(#paper-near)">
       <path d="M1256 424 C1248 398 1256 380 1240 362 C1230 350 1214 348 1198 352 L1199 356 C1214 353 1226 356 1234 366 C1248 382 1240 400 1248 424 Z" style="fill: var(--paper-pine)"></path>
       <path d="M1240 370 C1252 360 1262 358 1272 360 L1272 364 C1262 363 1254 366 1243 374 Z" style="fill: var(--paper-pine)"></path>
       <g style="fill: var(--paper-pine-leaf)">
