@@ -52,6 +52,20 @@ const tabIndex = TABS.findIndex(([id]) => id === tab);
         } catch (e) {}
       })();
     </script>
+    <!-- The landscape's paper follows Taipei's time of day (desk.css html[data-tod]): set before the first paint, and again
+         every few minutes for a page left open -->
+    <script is:inline>
+      (function () {
+        var set = function () {
+          var h = new Date(Date.now() + 8 * 3600 * 1000).getUTCHours();
+          var q = new URLSearchParams(location.search).get('tod');
+          var tod = /^(dawn|day|dusk|night)$/.test(q || '') ? q : h >= 5 && h < 8 ? 'dawn' : h >= 8 && h < 16 ? 'day' : h >= 16 && h < 19 ? 'dusk' : 'night';
+          document.documentElement.setAttribute('data-tod', tod);
+        };
+        set();
+        setInterval(set, 5 * 60 * 1000);
+      })();
+    </script>
     <script is:inline>
       (function () {
         try {
