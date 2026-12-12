@@ -489,7 +489,7 @@ html[data-weather="night"] .ink-land .l-study .w-lamp { display: inline; }
 .zoom-fx { position: fixed; inset: 0; z-index: 100; pointer-events: none; background: var(--plaster); opacity: 0; transition: opacity 0.35s ease; }
 .zoom-fx.is-on { opacity: 1; }
 .zoom-fx .ink-land svg { transition: transform 1.3s cubic-bezier(0.5, 0, 0.4, 1); }
-html[data-arrive="zoom"] .desk-page > :not(.ink-land, .blog-head) { animation: desk-fade-in 0.7s ease both; }
+html[data-arrive="zoom"] .desk-page > :not(.ink-land, .blog-head) { animation: desk-fade-in 0.4s ease-out both; }
 @keyframes desk-fade-in { from { opacity: 0; } to { opacity: 1; } }
 
 /* a phone: the name and the feed on one line, the tabs on the next */

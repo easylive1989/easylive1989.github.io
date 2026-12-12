@@ -10,9 +10,13 @@
 // The page that starts a transition leaves a note in sessionStorage ('desk-arrive'); DeskLayout's head reads it before the
 // next page paints and sets html[data-arrive], so that page begins where the transition left off. Modified clicks, middle
 // clicks and reduced motion get plain navigation.
+//
+// The next page is fetched while the stage moves (prefetch below), from the moment a tab is pointed at, so that when the
+// layers come to rest it is already here and its words come in at once instead of after a trip to the server.
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const ZOOM_MS = 1300; // the layers pushing in (desk.css .zoom-fx svg)
+const VEIL_MS = 150; // the veil part way up before the layers start to move (they glide under the rest of its fade)
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const page = () => document.querySelector('.desk-page');
@@ -22,6 +26,19 @@ const go = (href, arrive) => {
 };
 const plainClick = (e) => e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey;
 let busy = false;
+
+/** Ask the browser for the page at `href` ahead of time, once, so the navigation that follows reads it from the cache. */
+const fetched = new Set();
+function prefetch(href) {
+  const url = new URL(href, location.href);
+  if (url.origin !== location.origin || url.href === location.href || fetched.has(url.href)) return;
+  fetched.add(url.href);
+  const link = document.createElement('link');
+  link.rel = 'prefetch';
+  link.as = 'document';
+  link.href = url.href;
+  document.head.append(link);
+}
 const SLIDE_MS = 320; // the ink stone most of the way to its tab (desk.css .blog-tabs-ink)
 
 /** The masthead's ink stone slides to the tab `a` (or back to the page's own, with none). */
@@ -38,6 +55,7 @@ function slideInk(a) {
 /** A copy of the landscape over a plaster veil, its layers gliding to the other view; then the next page. */
 async function zoomTo(href, near) {
   busy = true;
+  prefetch(href);
   const land = page()?.querySelector('.ink-land');
   const fx = document.createElement('div');
   fx.className = 'zoom-fx';
@@ -46,7 +64,7 @@ async function zoomTo(href, near) {
   document.body.append(fx);
   fx.getBoundingClientRect();
   fx.classList.add('is-on');
-  await wait(360);
+  await wait(VEIL_MS);
   fx.querySelector('.ink-land')?.classList.toggle('is-near', near);
   await wait(ZOOM_MS + 50);
   go(href, 'zoom');
@@ -63,6 +81,15 @@ async function unzoom(fx) {
   fx.remove();
   busy = false;
 }
+
+// A tab pointed at (a mouse over it, a finger down on it, the keyboard on it) is probably the next page: fetch it now.
+const warm = (e) => {
+  const a = e.target.closest?.('.blog-tabs a[data-tab], .blog-brand');
+  if (a?.href) prefetch(a.href);
+};
+document.addEventListener('pointerover', warm, { passive: true });
+document.addEventListener('pointerdown', warm, { passive: true });
+document.addEventListener('focusin', warm);
 
 document.addEventListener('click', (e) => {
   if (busy) { if (e.target.closest('a')) e.preventDefault(); return; }
@@ -84,6 +111,7 @@ document.addEventListener('click', (e) => {
     // no transition of its own (an article back to 所有文章): the stone slides, then the page changes
     e.preventDefault();
     busy = true;
+    prefetch(a.href);
     slideInk(tab);
     setTimeout(() => { location.href = a.href; }, tab.classList.contains('on') && tab.getAttribute('aria-current') ? 0 : SLIDE_MS);
   }
