@@ -12,7 +12,7 @@ const schema = [profilePage(config, `${BASE}about/`), breadcrumbs(config, [['所
 const away = (url: string) => (url.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener' });
 ---
 
-<DeskLayout title="關於我" description={config.author.bio} schema={schema} width="reading" tab="about" landscape="near">
+<DeskLayout title="關於我" description={config.author.bio} schema={schema} width="reading" landscape="near">
   <article class="about">
     <header class="ab-hero">
       <div class="ab-gate">

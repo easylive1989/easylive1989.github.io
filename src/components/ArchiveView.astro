@@ -109,6 +109,11 @@ if (notes.length) chipData.push({ name: NOTE_CAT, count: notes.length, color: ca
     </figure>
   )}
 
+  {Astro.slots.has('lead') && (
+    <!-- what the page puts before the list: on the home page, on a narrow screen, the way to 關於我 -->
+    <div class="arc-lead"><slot name="lead" /></div>
+  )}
+
   <!-- Filter bar: the categories in one row that scrolls sideways, the search behind an icon at its end -->
   <section class="filter-bar" id="archive-bar" aria-label="篩選文章">
     {!isScoped && (

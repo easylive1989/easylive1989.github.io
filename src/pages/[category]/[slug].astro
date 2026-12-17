@@ -1,6 +1,7 @@
 ---
 import DeskLayout from '../../layouts/DeskLayout.astro';
 import Body from '../../components/Body.astro';
+import ProfileCard from '../../components/ProfileCard.astro';
 import '../../styles/prose.css';
 import { loadConfig } from '../../lib/config';
 import {
@@ -64,7 +65,6 @@ const schema = [
   article={{ published: article.createdTime, modified: article.lastEditedTime, section: categoryName }}
   schema={schema}
   width="reading"
-  tab="archive"
 >
   <div class="article-progress" aria-hidden="true"><div class="article-progress-fill" id="article-progress-fill"></div></div>
 
@@ -77,31 +77,11 @@ const schema = [
         <time class="num" datetime={article.createdTime}>{fmtDate(article.createdTime)}</time>
       </div>
       <h1 class="art-title">{article.title}</h1>
-      <div class="byline">
-        <img class="byline-avatar" src={`${BASE}${config.author.avatar}`} alt="" width="32" height="32" />
-        <span class="byline-name">{config.author.name}</span>
-      </div>
+      <!-- on a narrow screen, with no room beside the words, who wrote it is a line under the title -->
+      <ProfileCard variant="chip" class="art-byline" />
     </header>
 
-    <div class:list={['art-body', { 'art-body--solo': meta.toc.length === 0 }]}>
-      {meta.toc.length > 0 && (
-        <aside class="art-toc">
-          <nav aria-labelledby="art-toc-label" id="article-toc">
-            <div class="toc-label" id="art-toc-label">章節</div>
-            <div class="toc">
-              {meta.toc.map((item, i) => (
-                <a
-                  href={`#${item.id}`}
-                  class:list={['toc-link', { 'toc-link-h3': item.level === 2, 'toc-link-h4': item.level === 3, 'is-active': i === 0 }]}
-                >
-                  {item.text}
-                </a>
-              ))}
-            </div>
-          </nav>
-        </aside>
-      )}
-
+    <div class="art-body">
       <div class="art-main">
         <div class="prose" id="article-prose">
           <Body content={content} />
@@ -110,6 +90,7 @@ const schema = [
         <div class="end-block">
           <div class="rules" aria-hidden="true"><i></i><i></i></div>
           <p class="end-kicker">— 全文完 —</p>
+          <ProfileCard class="art-endcard" />
           <p class="end-text">如果這篇對你有幫助，可以分享給朋友，或追蹤後續更新。我在 Threads 也會貼一些零碎想法。</p>
           <div class="end-actions">
             <a class="btn btn-primary" href={`${BASE}`}>← 所有文章</a>
@@ -121,6 +102,28 @@ const schema = [
           <div class="end-rule" aria-hidden="true"></div>
         </div>
       </div>
+
+      <!-- beside the words: who wrote it (the way to 關於我), then the contents, which stay on the screen as it scrolls -->
+      <aside class="art-side">
+        <ProfileCard />
+        {meta.toc.length > 0 && (
+          <div class="art-toc">
+            <nav aria-labelledby="art-toc-label" id="article-toc">
+              <div class="toc-label" id="art-toc-label">章節</div>
+              <div class="toc">
+                {meta.toc.map((item, i) => (
+                  <a
+                    href={`#${item.id}`}
+                    class:list={['toc-link', { 'toc-link-h3': item.level === 2, 'toc-link-h4': item.level === 3, 'is-active': i === 0 }]}
+                  >
+                    {item.text}
+                  </a>
+                ))}
+              </div>
+            </nav>
+          </div>
+        )}
+      </aside>
     </div>
   </article>
 
@@ -236,36 +239,27 @@ const schema = [
     overflow-wrap: break-word;
   }
 
-  .byline {
-    font-family: var(--font-ui);
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-    margin-top: var(--space-6);
-    padding-top: var(--space-3);
-    border-top: 1px solid var(--color-divider);
-    font-size: 13px;
-    color: var(--color-neutral-700);
-  }
-  .byline-avatar {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    object-fit: cover;
-    background: var(--color-surface);
-    box-shadow: 0 0 0 1px var(--color-divider);
-  }
-  .byline-name { font-weight: 700; color: var(--color-text); }
+  /* who wrote it, as a line under the title: only where the card beside the words has no room */
+  /* (the card's own element is ProfileCard's, so these reach it through :global, from inside this page's article) */
+  .art :global(.art-byline),
+  .art :global(.art-endcard) { display: none; }
 
-  /* — two columns: contents on the left, prose on the right — */
+  /* — two columns: the prose on the left, the card and the contents beside it on the right — */
   .art-body {
     display: grid;
-    grid-template-columns: minmax(200px, 260px) minmax(0, 660px);
-    gap: 44px;
+    grid-template-columns: minmax(0, 660px) minmax(240px, 280px);
+    justify-content: space-between;
+    gap: 56px;
     align-items: start;
   }
-  .art-body--solo { grid-template-columns: minmax(0, 660px); justify-content: center; }
 
+  /* the column beside the words runs their whole height, so the contents can stay on the screen to the end */
+  .art-side {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
   .art-toc {
     position: sticky;
     top: calc(var(--head-h) + var(--space-6));
@@ -370,15 +364,17 @@ const schema = [
   @media (max-width: 860px) {
     .art { padding: 8px 0 0; }
     .art-body { grid-template-columns: minmax(0, 1fr); gap: 0; }
-    .art-toc { display: none; }
+    .art-side { display: none; }
     .end-block { max-width: none; }
+    /* no room beside the words: who wrote it goes under the title, and the whole card at the end */
+    .art :global(.art-byline) { display: flex; margin-top: var(--space-4); }
+    .art :global(.art-endcard) { display: flex; max-width: 420px; margin: 0 auto var(--space-6); }
   }
 
   @media (max-width: 760px) {
     .art { --prose-bleed: 16px; padding: 4px 0 0; }
     .art-masthead { margin-bottom: var(--space-6); }
     .art-title { font-size: 30px; line-height: 1.25; }
-    .byline { margin-top: var(--space-4); }
     .end-block { margin-top: 2.6em; }
     .end-actions { flex-direction: column; align-items: stretch; }
     .end-actions .btn { width: 100%; }
@@ -393,7 +389,7 @@ const schema = [
   }
 
   @media print {
-    .article-progress, .art-toc, .end-block, .pn { display: none; }
+    .article-progress, .art-side, .end-block, .pn { display: none; }
     .art { padding: 0; }
   }
 </style>

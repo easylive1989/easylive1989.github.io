@@ -276,7 +276,7 @@ html[data-weather="night"] .ink-land .l-study .w-lamp { display: inline; }
 /* — air at the foot of every page — */
 .desk-foot { flex: none; height: 96px; }
 
-/* — masthead: the blog's name with the red sun, its three tabs in a pill, and the feed. Pinned to the top of the screen on
+/* — masthead: the blog's name with the red sun, and the feed. Pinned to the top of the screen on
      every page, above the transitions' veils (z-index 100), so it never leaves while a page changes; once the page scrolls
      it tightens and frosts over the words passing under it — */
 :root {
@@ -285,7 +285,7 @@ html[data-weather="night"] .ink-land .l-study .w-lamp { display: inline; }
 }
 .blog-head-space { flex: none; height: var(--head-full); }
 .blog-head {
-  --col: 1100px; /* the same column on every page, so the name and tabs never move between pages */
+  --col: 1100px; /* the same column on every page, so the name never moves between pages */
   position: fixed;
   z-index: 110;
   top: 0;
@@ -325,57 +325,8 @@ html[data-weather="night"] .ink-land .l-study .w-lamp { display: inline; }
 .blog-head.is-stuck .blog-brand { font-size: 26px; }
 .blog-brand i { flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--sun); }
 .blog-brand:hover { color: var(--ink); }
-/* the tabs: a segmented pill, every segment the same width and height, the lit one an ink stone inset in it. The stone is
-   one piece (.blog-tabs-ink) that slides to the tab being opened, so the move reads before the next page arrives */
-.blog-tabs {
-  --n: 2;
-  position: relative;
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 1fr;
-  gap: 2px;
-  margin-left: auto;
-  padding: 3px;
-  border: 1px solid rgba(44, 43, 40, 0.16);
-  border-radius: 999px;
-  background: rgba(250, 249, 246, 0.72);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  transition: background-color 0.6s ease, border-color 0.6s ease;
-}
-.blog-tabs-ink {
-  position: absolute;
-  top: 3px;
-  bottom: 3px;
-  left: 3px;
-  width: calc((100% - 6px - (var(--n) - 1) * 2px) / var(--n));
-  border-radius: 999px;
-  background: var(--ink);
-  transform: translateX(calc(var(--i, 0) * (100% + 2px)));
-  transition: transform 0.5s cubic-bezier(0.6, 0, 0.2, 1), background-color 0.6s ease;
-}
-.blog-tabs a {
-  position: relative; /* over the ink stone */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 36px;
-  padding: 0 20px;
-  font-family: var(--font-ui);
-  font-size: 14px;
-  font-weight: 400;
-  letter-spacing: 0.16em;
-  /* letter-spacing trails the last character; indent by the same so the label sits in the true middle */
-  text-indent: 0.16em;
-  white-space: nowrap;
-  color: var(--stone);
-  border-radius: 999px;
-  transition: background-color 0.2s, color 0.3s;
-}
-.blog-tabs a:hover { color: var(--ink); background: rgba(44, 43, 40, 0.05); }
-.blog-tabs a.on,
-.blog-tabs a.on:hover { font-weight: 500; color: var(--plaster); background: transparent; }
 .blog-rss {
+  margin-left: auto;
   display: grid;
   place-items: center;
   width: 44px;
@@ -492,28 +443,25 @@ html[data-weather="night"] .ink-land .l-study .w-lamp { display: inline; }
 html[data-arrive="zoom"] .desk-page > :not(.ink-land, .blog-head) { animation: desk-fade-in 0.4s ease-out both; }
 @keyframes desk-fade-in { from { opacity: 0; } to { opacity: 1; } }
 
-/* a phone: the name and the feed on one line, the tabs on the next */
+/* a phone: the name and the feed on one line; pinned, both tighten so the bar takes little of the screen */
 @media (max-width: 640px) {
-  :root { --head-full: 114px; --head-h: 62px; }
-  .blog-head { padding: 16px 16px 0; gap: 10px; }
-  /* pinned, it keeps only the tabs: the name and the feed would take a sixth of a phone's screen */
-  .blog-head.is-stuck { padding: 8px 16px 9px; }
-  .blog-head.is-stuck :is(.blog-brand, .blog-rss) { display: none; }
-  .blog-brand { margin-right: auto; gap: 12px; font-size: 28px; letter-spacing: 0.08em; }
-  .blog-head.is-stuck .blog-brand { font-size: 28px; }
+  :root { --head-full: 62px; --head-h: 56px; }
+  .blog-head { padding: 12px 16px 0; gap: 10px; }
+  .blog-head.is-stuck { padding: 8px 16px 8px; }
+  .blog-brand { gap: 12px; font-size: 28px; letter-spacing: 0.08em; }
+  .blog-head.is-stuck .blog-brand { font-size: 22px; }
   .blog-brand i { width: 18px; height: 18px; }
-  .blog-tabs { order: 3; flex: 1 1 100%; margin-left: 0; }
-  .blog-tabs a { padding: 0 8px; }
+  .blog-head.is-stuck .blog-rss { width: 38px; height: 38px; }
   .desk-main { padding: 28px 16px 0; }
   /* the landscape smaller and under the masthead, so the whole scene, sun and all, fits above the page's words instead of behind them */
-  .ink-land { top: 96px; height: 220px; -webkit-mask-image: linear-gradient(transparent, #000 36px); mask-image: linear-gradient(transparent, #000 36px); }
+  .ink-land { top: 44px; height: 220px; -webkit-mask-image: linear-gradient(transparent, #000 36px); mask-image: linear-gradient(transparent, #000 36px); }
   .ink-land .l-mist { height: 60px; }
   .desk-top { right: 16px; bottom: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .desk-top { transition: none; }
-  .blog-head, .blog-brand, .blog-tabs, .blog-tabs-ink, .blog-tabs a, .blog-rss { transition: none; }
+  .blog-head, .blog-brand, .blog-rss { transition: none; }
   .ink-land :is(.w-cloud, .w-fog i, .l-cloud, .t-stars circle) { animation: none; }
   .ink-land .w-rain i { animation: none; opacity: 0.6; transform: translateY(var(--y, 140px)) rotate(12deg); }
   .ink-land .w-rain i:nth-child(3n) { --y: 260px; }

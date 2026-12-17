@@ -1,6 +1,7 @@
 ---
 import DeskLayout from '../layouts/DeskLayout.astro';
 import ArchiveView from '../components/ArchiveView.astro';
+import ProfileCard from '../components/ProfileCard.astro';
 import { getAllArticles, getAllCategories, getAllNotes, getNoteBodies } from '../lib/data';
 
 const articles = await getAllArticles();
@@ -12,6 +13,45 @@ const lastmod = [...articles, ...notes].map((a) => a.lastEditedTime).sort().at(-
 const description = `保羅的學習筆記：Flutter、自動化測試與軟體開發的技術筆記，共 ${articles.length + notes.length} 篇文章，分成${categories.map((c) => c.name).join('、')}${notes.length ? '與碎碎念' : ''}；也有讀過的書和讀書筆記。`;
 ---
 
-<DeskLayout description={description} lastmod={lastmod} width="reading" tab="archive">
-  <ArchiveView articles={articles} allCategories={categories} notes={notes.map((n) => ({ ...n, hasBody: bodies.has(n.id) }))} />
+<DeskLayout description={description} lastmod={lastmod} width="reading">
+  <!-- the list, and beside it who writes it: the way to 關於我 now that the masthead has no tabs -->
+  <div class="home">
+    <ArchiveView articles={articles} allCategories={categories} notes={notes.map((n) => ({ ...n, hasBody: bodies.has(n.id) }))}>
+      <ProfileCard slot="lead" variant="chip" class="home-chip" />
+    </ArchiveView>
+    <aside class="home-side">
+      <ProfileCard kicker="部落格作者" />
+    </aside>
+  </div>
 </DeskLayout>
+
+<style>
+  .home {
+    display: grid;
+    grid-template-columns: minmax(0, 660px) minmax(240px, 280px);
+    justify-content: space-between;
+    gap: 56px;
+    align-items: start;
+  }
+  /* the card waits under the landscape, level with the heatmap */
+  .home-side { position: sticky; top: calc(var(--head-h) + 24px); margin-top: 14px; }
+  .home :global(.home-chip) { display: none; }
+
+  /* the list is narrower beside the card: the year goes over its rows instead of beside them */
+  @media (min-width: 861px) {
+    .home :global(.archive-sheet .year-block) { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    .home :global(.archive-sheet .yr-n) { font-size: 32px; }
+    .home :global(.archive-sheet .archive-row) { grid-template-columns: 52px 104px minmax(0, 1fr) 110px; }
+  }
+
+  @media (max-width: 860px) {
+    .home { grid-template-columns: minmax(0, 1fr); }
+    .home-side { display: none; }
+    .home :global(.home-chip) { display: flex; margin-top: 28px; }
+  }
+  /* a phone: the chip sits where the landscape ends, the filter bar right under it */
+  @media (max-width: 640px) {
+    .home :global(.home-chip) { margin-top: 160px; }
+    .home :global(.archive-sheet .filter-bar) { margin-top: 20px; }
+  }
+</style>
