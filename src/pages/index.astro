@@ -33,8 +33,9 @@ const description = `保羅的學習筆記：Flutter、自動化測試與軟體�
     gap: 56px;
     align-items: start;
   }
-  /* the card waits under the landscape, level with the heatmap */
-  .home-side { position: sticky; top: calc(var(--head-h) + 24px); margin-top: 14px; }
+  /* the card starts where the landscape ends (Landscape.astro is 520px tall), so the scene stays clear; it then stays on the
+     screen as the list scrolls */
+  .home-side { position: sticky; top: calc(var(--head-h) + 24px); margin-top: calc(520px - var(--head-full) - 40px); }
   .home :global(.home-chip) { display: none; }
 
   /* the list is narrower beside the card: the year goes over its rows instead of beside them */

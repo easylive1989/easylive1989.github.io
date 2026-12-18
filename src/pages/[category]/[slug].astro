@@ -254,8 +254,10 @@ const schema = [
   }
 
   /* the column beside the words runs their whole height, so the contents can stay on the screen to the end */
+  /* it starts a little lower than the words, under the landscape, so the card leaves the scene clear */
   .art-side {
     align-self: stretch;
+    padding-top: 180px;
     display: flex;
     flex-direction: column;
     gap: 36px;
