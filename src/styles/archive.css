@@ -49,6 +49,9 @@
   opacity: 0.88;
 }
 
+/* as a field in front of the 小書齋: no sheet of paper, the plots lie on the mist; the seal stays at its corner */
+.archive-sheet .arc-heat.is-field { padding: 10px 26px 6px 0; background: none; box-shadow: none; }
+
 /* — filter bar — */
 .archive-sheet .filter-bar {
   display: flex;

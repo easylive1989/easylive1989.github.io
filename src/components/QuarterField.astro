@@ -1,0 +1,144 @@
+---
+import '../styles/field.css';
+
+interface Props {
+  /** What the figure shows, read out in place of its plots. */
+  label: string;
+  /** How many fell in each quarter of a year. A year left out is a row of bare plots. */
+  counts: Record<number, number[]>;
+  from: number;
+  to: number;
+  /** What a plot counts, for its tooltip: 篇. */
+  unit: string;
+  /** How many years one view of the field shows; the arrows turn back that many at a time. */
+  span?: number;
+}
+
+// 筆耕 as a field in front of the 小書齋: a row of plots for each year (the newest nearest), one plot a season.
+// Rice grows in a plot as the quarter's writing did: more clumps and taller for more, and heads of grain from six up;
+// a quarter with nothing written is bare, turned earth. Heights are by the busiest quarter of all the years,
+// so turning back to a busy year shows a taller field.
+const { label, counts, from, to, unit, span = 3 } = Astro.props;
+const SEASONS = ['春', '夏', '秋', '冬'];
+const max = Math.max(1, ...Object.values(counts).flat());
+
+const W = 560, H = 236, Y0 = 34, Y1 = 196, CX = 312, HW = 232;
+const sc = (t: number) => 0.6 + 0.4 * t;
+type Pt = { x: number; y: number };
+const P = (c: number, t: number): Pt => ({ x: CX + (c / 4 - 0.5) * 2 * HW * sc(t), y: Y0 + (Y1 - Y0) * t });
+const lerp = (a: Pt, b: Pt, u: number): Pt => ({ x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u });
+const f = (n: number) => n.toFixed(1);
+const rng = (seed: number) => () => {
+  seed |= 0; seed = (seed + 0x6d2b79f5) | 0;
+  let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+};
+
+// the views, newest first: each ends `span` years before the one after it; the oldest is filled out to a whole view
+const views: number[][] = [];
+for (let end = to; ; end -= span) {
+  const first = Math.max(from, end - span + 1);
+  const last = Math.max(end, Math.min(to, first + span - 1));
+  views.push(Array.from({ length: last - first + 1 }, (_, i) => first + i));
+  if (first <= from) break;
+}
+
+function field(years: number[]) {
+  const n = years.length;
+  let ridge = '';
+  for (let r = 0; r <= n; r++) { const a = P(-0.06, r / n), b = P(4.06, r / n); ridge += `M${f(a.x)} ${f(a.y)}L${f(b.x)} ${f(b.y)}`; }
+  for (let c = 0; c <= 4; c++) { const a = P(c, 0), b = P(c, 1); ridge += `M${f(a.x)} ${f(a.y - 3)}L${f(b.x)} ${f(b.y + 5)}`; }
+  const plots = years.flatMap((year, r) => SEASONS.map((season, c) => {
+    const t0 = r / n, t1 = (r + 1) / n;
+    const A = P(c, t0), B = P(c + 1, t0), C = P(c + 1, t1), D = P(c, t1);
+    const bil = (u: number, v: number) => lerp(lerp(A, B, u), lerp(D, C, u), v);
+    const v = counts[year]?.[c] ?? 0;
+    const rand = rng(year * 7 + c * 131);
+    const sAt = (y: number) => sc((y - Y0) / (Y1 - Y0));
+    let furrows = '', stalks = '', ears = '';
+    const lines = v === 0 ? 3 : 4;
+    for (let i = 1; i <= lines; i++) { const w = 0.12 + (0.8 * i) / (lines + 1), a = bil(0.1, w), b = bil(0.9, w); furrows += `M${f(a.x)} ${f(a.y)}L${f(b.x)} ${f(b.y)}`; }
+    if (v > 0) {
+      const k = Math.sqrt(v / max);
+      const N = Math.min(44, 3 + 3 * v);
+      const h0 = 6 + 46 * Math.pow(k, 1.15);
+      const cols = Math.ceil(Math.sqrt(N * 2.4)), rows = Math.ceil(N / cols);
+      for (let j = 0, i = 0; j < rows; j++) for (let ii = 0; ii < cols && i < N; ii++, i++) {
+        const u = 0.12 + 0.76 * ((ii + 0.5 + (rand() - 0.5) * 0.6) / cols);
+        const w = 0.2 + 0.72 * ((j + 0.5 + (rand() - 0.5) * 0.5) / rows);
+        const p = bil(u, w), s = sAt(p.y);
+        const h = h0 * s * (0.8 + 0.4 * rand()), lean = (rand() - 0.3) * h * 0.18;
+        for (const dj of [-1, 0, 1]) {
+          const tx = p.x + lean + dj * h * 0.22, ty = p.y - h * (dj === 0 ? 1 : 0.78);
+          stalks += `M${f(p.x)} ${f(p.y)}Q${f(p.x + (lean + dj * h * 0.12) * 0.4)} ${f(p.y - h * 0.55)} ${f(tx)} ${f(ty)}`;
+        }
+        if (v >= 6) { const tx = p.x + lean, ty = p.y - h; ears += `M${f(tx)} ${f(ty)}Q${f(tx + 5 * s)} ${f(ty - 2 * s)} ${f(tx + 7 * s)} ${f(ty + 6 * s)}`; }
+      }
+    }
+    const sm = sc((t0 + t1) / 2);
+    return {
+      soil: [bil(0.05, 0.08), bil(0.95, 0.08), bil(0.95, 0.94), bil(0.05, 0.94)].map((p) => `${f(p.x)},${f(p.y)}`).join(' '),
+      hit: [A, B, C, D].map((p) => `${f(p.x)},${f(p.y)}`).join(' '),
+      planted: v > 0, furrows, stalks, ears, sw: f(1.2 * sm), ew: f(1.7 * sm),
+      title: `${year} ${season} · ${v} ${unit}`,
+    };
+  }));
+  const yearLabels = years.map((year, r) => { const t = (r + 0.5) / n, p = P(-0.12, t); return { year, x: f(p.x), y: f(p.y + 4), size: f(10 + 4 * sc(t)) }; });
+  return { years, ridge, plots, yearLabels };
+}
+const fields = views.map(field);
+const seasonX = SEASONS.map((s, c) => ({ s, x: f(P(c + 0.5, 1).x) }));
+---
+
+<figure class="field" data-field>
+  <div class="field-nav">
+    <button class="field-btn" type="button" data-field-older aria-label="往前幾年" disabled={fields.length < 2}>‹</button>
+    <span class="field-range num" data-field-range aria-live="polite">{fields[0].years[0]} – {fields[0].years.at(-1)}</span>
+    <button class="field-btn" type="button" data-field-newer aria-label="往後幾年" disabled>›</button>
+  </div>
+  {fields.map((fd, i) => (
+    <svg class="field-view" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${label}：${fd.years[0]} 到 ${fd.years.at(-1)}`}
+      data-range={`${fd.years[0]} – ${fd.years.at(-1)}`} hidden={i > 0}>
+      <path d={fd.ridge} class="field-ridge" />
+      {fd.plots.map((p) => (
+        <g class="field-plot">
+          <title>{p.title}</title>
+          <polygon points={p.hit} class="field-hit" />
+          <polygon points={p.soil} class:list={['field-soil', { 'is-planted': p.planted }]} />
+          <path d={p.furrows} class="field-furrow" />
+          <path d={p.stalks} class="field-stalk" stroke-width={p.sw} />
+          {p.ears && <path d={p.ears} class="field-ear" stroke-width={p.ew} />}
+        </g>
+      ))}
+      {fd.yearLabels.map((l) => <text x={l.x} y={l.y} class="field-year num" font-size={l.size} text-anchor="end">{l.year}</text>)}
+      {seasonX.map((c) => <text x={c.x} y={H - 14} class="field-season" text-anchor="middle">{c.s}</text>)}
+    </svg>
+  ))}
+  <svg class="field-defs" width="0" height="0" aria-hidden="true">
+    <filter id="field-brush" x="-5%" y="-10%" width="110%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="7" />
+      <feDisplacementMap in="SourceGraphic" scale="2" />
+    </filter>
+  </svg>
+</figure>
+
+<script>
+  // the arrows turn the field back and forth by a view (a few years) at a time
+  for (const fig of document.querySelectorAll<HTMLElement>('[data-field]')) {
+    const views = [...fig.querySelectorAll<SVGSVGElement>('.field-view')];
+    const older = fig.querySelector<HTMLButtonElement>('[data-field-older]')!;
+    const newer = fig.querySelector<HTMLButtonElement>('[data-field-newer]')!;
+    const range = fig.querySelector<HTMLElement>('[data-field-range]')!;
+    let at = 0;
+    const show = (i: number) => {
+      at = i;
+      views.forEach((v, j) => v.toggleAttribute('hidden', j !== i));
+      range.textContent = views[i].dataset.range ?? '';
+      older.disabled = i >= views.length - 1;
+      newer.disabled = i <= 0;
+    };
+    older.addEventListener('click', () => show(Math.min(views.length - 1, at + 1)));
+    newer.addEventListener('click', () => show(Math.max(0, at - 1)));
+  }
+</script>
