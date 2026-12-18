@@ -33,9 +33,9 @@ const description = `保羅的學習筆記：Flutter、自動化測試與軟體�
     gap: 56px;
     align-items: start;
   }
-  /* the card starts where the landscape ends (Landscape.astro is 520px tall), so the scene stays clear; it then stays on the
-     screen as the list scrolls */
-  .home-side { position: sticky; top: calc(var(--head-h) + 24px); margin-top: calc(520px - var(--head-full) - 40px); }
+  /* the card's top is level with the heatmap's, its right edge with the feed's in the masthead; it stays on the screen as
+     the list scrolls */
+  .home-side { position: sticky; top: calc(var(--head-h) + 24px); }
   .home :global(.home-chip) { display: none; }
 
   /* the list is narrower beside the card: the year goes over its rows instead of beside them */
@@ -50,9 +50,9 @@ const description = `保羅的學習筆記：Flutter、自動化測試與軟體�
     .home-side { display: none; }
     .home :global(.home-chip) { display: flex; margin-top: 28px; }
   }
-  /* a phone: the chip sits where the landscape ends, the filter bar right under it */
+  /* a phone has no heatmap: the chip opens the page, the filter bar right under it */
   @media (max-width: 640px) {
-    .home :global(.home-chip) { margin-top: 160px; }
+    .home :global(.home-chip) { margin-top: 0; }
     .home :global(.archive-sheet .filter-bar) { margin-top: 20px; }
   }
 </style>

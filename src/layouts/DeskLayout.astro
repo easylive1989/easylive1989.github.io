@@ -85,7 +85,7 @@ const { title, description, ogImage, article, schema, lastmod, width = 'reading'
         </a>
       </header>
 
-      <main class:list={['desk-main', `desk-${width}`]}>
+      <main class:list={['desk-main', `desk-${width}`, { 'desk-under-land': landscape === 'far' }]}>
         <slot />
       </main>
 

@@ -385,6 +385,11 @@ html[data-weather="night"] .ink-land .l-study .w-lamp { display: inline; }
   padding: 40px 40px 0;
 }
 .desk-reading { max-width: 1100px; }
+/* every page but the about page: the words start at the landscape's lower edge (Landscape.astro is 520px tall), where the
+   hills fade into the mist, so the scene above them is never covered. --land-clear is where they start, from the top of the
+   page. The masthead's name, the words and whatever sits beside them all share the column's edges (--col in .blog-head) */
+:root { --land-clear: 420px; }
+.desk-main.desk-under-land { padding-top: calc(var(--land-clear) - var(--head-full)); }
 .desk-wide { max-width: 1180px; }
 
 /* — paper: on the plaster wall the sheets lose their card; the class stays for the pages' structure — */
@@ -445,7 +450,7 @@ html[data-arrive="zoom"] .desk-page > :not(.ink-land, .blog-head) { animation: d
 
 /* a phone: the name and the feed on one line; pinned, both tighten so the bar takes little of the screen */
 @media (max-width: 640px) {
-  :root { --head-full: 62px; --head-h: 56px; }
+  :root { --head-full: 62px; --head-h: 56px; --land-clear: 236px; }
   .blog-head { padding: 12px 16px 0; gap: 10px; }
   .blog-head.is-stuck { padding: 8px 16px 8px; }
   .blog-brand { gap: 12px; font-size: 28px; letter-spacing: 0.08em; }

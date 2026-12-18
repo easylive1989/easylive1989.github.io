@@ -69,20 +69,23 @@ const schema = [
   <div class="article-progress" aria-hidden="true"><div class="article-progress-fill" id="article-progress-fill"></div></div>
 
   <article class="paper art">
-    <header class="masthead art-masthead">
-      <div class="rules" aria-hidden="true"><i></i><i></i></div>
-      <div class="kicker art-kicker">
-        <a class="card-kicker" href={`${BASE}${catSlug}/`}>{categoryName}</a>
-        <span class="art-dot" aria-hidden="true">·</span>
-        <time class="num" datetime={article.createdTime}>{fmtDate(article.createdTime)}</time>
-      </div>
-      <h1 class="art-title">{article.title}</h1>
-      <!-- on a narrow screen, with no room beside the words, who wrote it is a line under the title -->
-      <ProfileCard variant="chip" class="art-byline" />
-    </header>
 
+    <!-- two columns from the top: the title and the words on the left, the card and the contents on the right, both
+         starting on the same line -->
     <div class="art-body">
       <div class="art-main">
+        <header class="masthead art-masthead">
+          <div class="rules" aria-hidden="true"><i></i><i></i></div>
+          <div class="kicker art-kicker">
+            <a class="card-kicker" href={`${BASE}${catSlug}/`}>{categoryName}</a>
+            <span class="art-dot" aria-hidden="true">·</span>
+            <time class="num" datetime={article.createdTime}>{fmtDate(article.createdTime)}</time>
+          </div>
+          <h1 class="art-title">{article.title}</h1>
+          <!-- on a narrow screen, with no room beside the words, who wrote it is a line under the title -->
+          <ProfileCard variant="chip" class="art-byline" />
+        </header>
+
         <div class="prose" id="article-prose">
           <Body content={content} />
         </div>
@@ -209,7 +212,7 @@ const schema = [
   }
 
   /* — the sheet — */
-  .art { padding: 12px 0 0; }
+  .art { padding: 0; }
 
   .art-masthead { margin-bottom: 44px; }
   .art-kicker {
@@ -229,7 +232,6 @@ const schema = [
   .art-dot { color: var(--color-neutral-400); }
 
   .art-title {
-    max-width: 22em;
     font-family: var(--font-reading);
     font-weight: 600;
     font-size: 44px;
@@ -254,10 +256,9 @@ const schema = [
   }
 
   /* the column beside the words runs their whole height, so the contents can stay on the screen to the end */
-  /* it starts a little lower than the words, under the landscape, so the card leaves the scene clear */
+  /* the card's top is level with the title's kicker, its right edge with the feed's in the masthead */
   .art-side {
     align-self: stretch;
-    padding-top: 180px;
     display: flex;
     flex-direction: column;
     gap: 36px;
@@ -364,7 +365,7 @@ const schema = [
   .pn-date { font-size: 12px; color: var(--color-neutral-700); }
 
   @media (max-width: 860px) {
-    .art { padding: 8px 0 0; }
+    .art { padding: 0; }
     .art-body { grid-template-columns: minmax(0, 1fr); gap: 0; }
     .art-side { display: none; }
     .end-block { max-width: none; }
@@ -374,7 +375,7 @@ const schema = [
   }
 
   @media (max-width: 760px) {
-    .art { --prose-bleed: 16px; padding: 4px 0 0; }
+    .art { --prose-bleed: 16px; padding: 0; }
     .art-masthead { margin-bottom: var(--space-6); }
     .art-title { font-size: 30px; line-height: 1.25; }
     .end-block { margin-top: 2.6em; }
