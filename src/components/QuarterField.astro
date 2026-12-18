@@ -18,12 +18,12 @@ interface Props {
 // Rice grows in a plot as the quarter's writing did: more clumps and taller for more, and heads of grain from six up;
 // a quarter with nothing written is bare, turned earth. Heights are by the busiest quarter of all the years,
 // so turning back to a busy year shows a taller field.
-const { label, counts, from, to, unit, span = 3 } = Astro.props;
+const { label, counts, from, to, unit, span = 1 } = Astro.props;
 const SEASONS = ['春', '夏', '秋', '冬'];
 const max = Math.max(1, ...Object.values(counts).flat());
 
-const W = 560, H = 248, Y0 = 34, Y1 = 196, CX = 330, HW = 220;
-const sc = (t: number) => 0.6 + 0.4 * t;
+const W = 560, H = 166, Y0 = 82, Y1 = 124, CX = 280, HW = 250;
+const sc = (t: number) => 0.86 + 0.14 * t;
 type Pt = { x: number; y: number };
 const P = (c: number, t: number): Pt => ({ x: CX + (c / 4 - 0.5) * 2 * HW * sc(t), y: Y0 + (Y1 - Y0) * t });
 const lerp = (a: Pt, b: Pt, u: number): Pt => ({ x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u });
@@ -57,16 +57,16 @@ function field(years: number[]) {
     const rand = rng(year * 7 + c * 131);
     const sAt = (y: number) => sc((y - Y0) / (Y1 - Y0));
     let furrows = '', stalks = '', ears = '';
-    const lines = v === 0 ? 3 : 4;
+    const lines = 2;
     for (let i = 1; i <= lines; i++) { const w = 0.12 + (0.8 * i) / (lines + 1), a = bil(0.1, w), b = bil(0.9, w); furrows += `M${f(a.x)} ${f(a.y)}L${f(b.x)} ${f(b.y)}`; }
     if (v > 0) {
       const k = Math.sqrt(v / max);
       const N = Math.min(44, 3 + 3 * v);
-      const h0 = 6 + 46 * Math.pow(k, 1.15);
-      const cols = Math.ceil(Math.sqrt(N * 2.4)), rows = Math.ceil(N / cols);
+      const h0 = 8 + 64 * Math.pow(k, 1.15);
+      const rows = Math.min(4, Math.ceil(Math.sqrt(N / 3))), cols = Math.ceil(N / rows);
       for (let j = 0, i = 0; j < rows; j++) for (let ii = 0; ii < cols && i < N; ii++, i++) {
         const u = 0.12 + 0.76 * ((ii + 0.5 + (rand() - 0.5) * 0.6) / cols);
-        const w = 0.2 + 0.72 * ((j + 0.5 + (rand() - 0.5) * 0.5) / rows);
+        const w = 0.25 + 0.65 * ((j + 0.5 + (rand() - 0.5) * 0.5) / rows);
         const p = bil(u, w), s = sAt(p.y);
         const h = h0 * s * (0.8 + 0.4 * rand()), lean = (rand() - 0.3) * h * 0.18;
         for (const dj of [-1, 0, 1]) {
@@ -88,18 +88,19 @@ function field(years: number[]) {
   return { years, ridge, plots, yearLabels };
 }
 const fields = views.map(field);
+const rangeOf = (ys: number[]) => (ys.length > 1 ? `${ys[0]} – ${ys.at(-1)}` : `${ys[0]}`);
 const seasonX = SEASONS.map((s, c) => ({ s, x: f(P(c + 0.5, 1).x) }));
 ---
 
 <figure class="field" data-field>
   <div class="field-nav">
-    <button class="field-btn" type="button" data-field-older aria-label="往前幾年" disabled={fields.length < 2}>‹</button>
-    <span class="field-range num" data-field-range aria-live="polite">{fields[0].years[0]} – {fields[0].years.at(-1)}</span>
-    <button class="field-btn" type="button" data-field-newer aria-label="往後幾年" disabled>›</button>
+    <button class="field-btn" type="button" data-field-older aria-label="往前一年" disabled={fields.length < 2}>‹</button>
+    <span class="field-range num" data-field-range aria-live="polite">{rangeOf(fields[0].years)}</span>
+    <button class="field-btn" type="button" data-field-newer aria-label="往後一年" disabled>›</button>
   </div>
   {fields.map((fd, i) => (
-    <svg class="field-view" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${label}：${fd.years[0]} 到 ${fd.years.at(-1)}`}
-      data-range={`${fd.years[0]} – ${fd.years.at(-1)}`} hidden={i > 0}>
+    <svg class="field-view" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${label}：${rangeOf(fd.years)}`}
+      data-range={rangeOf(fd.years)} hidden={i > 0}>
       <path d={fd.ridge} class="field-ridge" />
       {fd.plots.map((p) => (
         <g class="field-plot">
@@ -111,8 +112,7 @@ const seasonX = SEASONS.map((s, c) => ({ s, x: f(P(c + 0.5, 1).x) }));
           {p.ears && <path d={p.ears} class="field-ear" stroke-width={p.ew} />}
         </g>
       ))}
-      {fd.yearLabels.map((l) => <text x={l.x} y={l.y} class="field-year num" font-size={l.size} text-anchor="end">{l.year}</text>)}
-      {seasonX.map((c) => <text x={c.x} y={H - 18} class="field-season" text-anchor="middle">{c.s}</text>)}
+            {seasonX.map((c) => <text x={c.x} y={Y1 + 30} class="field-season" text-anchor="middle">{c.s}</text>)}
     </svg>
   ))}
   <svg class="field-defs" width="0" height="0" aria-hidden="true">
