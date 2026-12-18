@@ -32,7 +32,7 @@ const schema = [collectionPage(config, path, categoryName, description), breadcr
 const lastmod = articles.map((a) => a.lastEditedTime).sort().at(-1);
 ---
 
-<DeskLayout title={categoryName} description={description} schema={schema} lastmod={lastmod} width="reading" tab="archive">
+<DeskLayout title={categoryName} description={description} schema={schema} lastmod={lastmod} width="reading">
   <ArchiveView
     articles={articles}
     allCategories={categories}

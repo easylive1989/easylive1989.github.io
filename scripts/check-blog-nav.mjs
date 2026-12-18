@@ -1,5 +1,6 @@
-// Checks every page in a build: the blog's name ends its title (the home page, 所有文章, is titled with the name alone), and
-// exactly one tab is lit, the one its kind of page sits under. /archive/ is only a redirect to the home page and is skipped.
+// Checks every page in a build: the blog's name ends its title (the home page, 所有文章, is titled with the name alone), the
+// masthead has no tabs, and the home page and every article lead to 關於我 through the card beside the words
+// (ProfileCard.astro). /archive/ is only a redirect to the home page and is skipped.
 // Run after `npm run build`: node scripts/check-blog-nav.mjs [dist]
 import fs from 'node:fs';
 import path from 'node:path';
@@ -8,8 +9,8 @@ import { parse } from 'yaml';
 const dist = process.argv[2] ?? 'dist';
 const { site } = parse(fs.readFileSync('site.config.yaml', 'utf8'));
 
-// the tab a page sits under, by where it is: the about page under 關於我, everything that is written under 所有文章
-const expected = (rel) => (rel === 'about/index.html' ? 'about' : 'archive');
+// the pages that must carry the card: the home page and the articles (a category's own page holds no article)
+const needsCard = (rel) => rel === 'index.html' || (/^[^/]+\/[^/]+\/index\.html$/.test(rel) && !rel.startsWith('notes/'));
 
 const pages = [];
 (function walk(dir) {
@@ -30,8 +31,8 @@ for (const rel of pages) {
   const title = titleOf(html);
   const titleOk = rel === 'index.html' ? title === site.blogTitle : title.endsWith(` | ${site.blogTitle}`);
   if (!titleOk) problems.push(`${rel}: title "${title}"`);
-  const lit = [...html.matchAll(/data-tab="(\w+)"[^>]*aria-current="true"/g)].map((m) => m[1]);
-  if (lit.length !== 1 || lit[0] !== expected(rel)) problems.push(`${rel}: lit [${lit.join(', ')}], expected ${expected(rel)}`);
+  if (/class="[^"]*\bblog-tabs\b/.test(html)) problems.push(`${rel}: the masthead still has its tabs`);
+  if (needsCard(rel) && !/class="[^"]*\bpf-card\b[^"]*"[^>]*href="\/about\/"|href="\/about\/"[^>]*class="[^"]*\bpf-card\b/.test(html)) problems.push(`${rel}: no card leading to 關於我`);
   if (/class="[^"]*\b(desk-hud|crumbs)\b/.test(html)) problems.push(`${rel}: still has the old HUD or crumbs`);
 }
 const archive = path.join(dist, 'archive/index.html');

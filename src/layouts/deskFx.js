@@ -1,17 +1,17 @@
 // The blog's stage machinery, between its pages.
 //
 // 關於我 is 推進山水: the words fade off the plaster, leaving the ink landscape, whose four layers push in to the about page's
-// view (Landscape.astro, `near`); the about page opens on exactly that frame and fades its words in. Leaving the about page
-// for 所有文章 pulls the camera back the same way.
+// view (Landscape.astro, `near`); the about page opens on exactly that frame and fades its words in. It starts from any link
+// to the about page (the card beside the words, ProfileCard.astro). Leaving the about page for any other page of the blog
+// (the blog's name in the masthead, say) pulls the camera back the same way.
 //
-// The masthead stays on the screen through all of it (desk.css pins it above the veils): its ink stone slides to the tab
-// being opened. A tab with no transition of its own waits for the stone to arrive before the page changes.
+// The masthead stays on the screen through all of it (desk.css pins it above the veils).
 //
 // The page that starts a transition leaves a note in sessionStorage ('desk-arrive'); DeskLayout's head reads it before the
 // next page paints and sets html[data-arrive], so that page begins where the transition left off. Modified clicks, middle
 // clicks and reduced motion get plain navigation.
 //
-// The next page is fetched while the stage moves (prefetch below), from the moment a tab is pointed at, so that when the
+// The next page is fetched while the stage moves (prefetch below), from the moment its link is pointed at, so that when the
 // layers come to rest it is already here and its words come in at once instead of after a trip to the server.
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -39,19 +39,6 @@ function prefetch(href) {
   link.href = url.href;
   document.head.append(link);
 }
-const SLIDE_MS = 320; // the ink stone most of the way to its tab (desk.css .blog-tabs-ink)
-
-/** The masthead's ink stone slides to the tab `a` (or back to the page's own, with none). */
-function slideInk(a) {
-  const nav = document.querySelector('.blog-tabs');
-  if (!nav) return;
-  const tabs = [...nav.querySelectorAll('a[data-tab]')];
-  const i = a ? tabs.indexOf(a) : Number(nav.dataset.i);
-  if (i < 0) return;
-  nav.style.setProperty('--i', String(i));
-  tabs.forEach((t, j) => t.classList.toggle('on', j === i));
-}
-
 /** A copy of the landscape over a plaster veil, its layers gliding to the other view; then the next page. */
 async function zoomTo(href, near) {
   busy = true;
@@ -82,38 +69,33 @@ async function unzoom(fx) {
   busy = false;
 }
 
-// A tab pointed at (a mouse over it, a finger down on it, the keyboard on it) is probably the next page: fetch it now.
+// A link to the about page or the blog's name pointed at (a mouse over it, a finger down on it, the keyboard on it) is
+// probably the next page: fetch it now.
 const warm = (e) => {
-  const a = e.target.closest?.('.blog-tabs a[data-tab], .blog-brand');
+  const a = e.target.closest?.('a[data-about], .blog-brand');
   if (a?.href) prefetch(a.href);
 };
 document.addEventListener('pointerover', warm, { passive: true });
 document.addEventListener('pointerdown', warm, { passive: true });
 document.addEventListener('focusin', warm);
 
+const ABOUT = new URL('/about/', location.href).pathname;
+const isAbout = (url) => url.pathname === ABOUT;
+
 document.addEventListener('click', (e) => {
   if (busy) { if (e.target.closest('a')) e.preventDefault(); return; }
   if (reduce.matches || plainClick(e)) return;
   const a = e.target.closest('a[href]');
-  if (!a || !page()) return;
+  if (!a || !page() || a.target === '_blank') return;
+  const url = new URL(a.href, location.href);
+  if (url.origin !== location.origin || url.hash && url.pathname === location.pathname) return;
   const onAbout = !!page().querySelector('.ink-land.is-near');
-  const tab = a.matches('.blog-tabs a[data-tab]') ? a : a.matches('.blog-brand') ? document.querySelector('.blog-tabs [data-tab="archive"]') : null;
-  if (!tab) return;
-  if (tab.matches('[data-tab="about"]') && !onAbout) {
+  if (isAbout(url) && !onAbout) {
     e.preventDefault();
-    slideInk(tab);
     zoomTo(a.href, true);
-  } else if (onAbout && tab.matches('[data-tab="archive"]')) {
+  } else if (onAbout && !isAbout(url)) {
     e.preventDefault();
-    slideInk(tab);
     zoomTo(a.href, false);
-  } else if (a.href !== location.href) {
-    // no transition of its own (an article back to 所有文章): the stone slides, then the page changes
-    e.preventDefault();
-    busy = true;
-    prefetch(a.href);
-    slideInk(tab);
-    setTimeout(() => { location.href = a.href; }, tab.classList.contains('on') && tab.getAttribute('aria-current') ? 0 : SLIDE_MS);
   }
 });
 
@@ -127,7 +109,6 @@ addEventListener('pageshow', (e) => {
   if (!e.persisted) return;
   try { sessionStorage.removeItem('desk-arrive'); } catch {}
   document.documentElement.removeAttribute('data-arrive');
-  slideInk(null);
   const zoom = document.querySelector('.zoom-fx');
   if (zoom) unzoom(zoom);
   else busy = false;

@@ -2,8 +2,11 @@ import type { SiteConfig } from './config';
 
 /**
  * Who Paul is, beyond what site.config.yaml says: the book he wrote, his iThome Ironman runs, his talks and where to find
- * him. The about page (pages/about.astro) reads it.
+ * him. The about page (pages/about.astro) reads it, and so does the card that leads there (components/ProfileCard.astro).
  */
+
+/** What he does, in one line: the card beside an article says it under his name (the about page has the whole bio). */
+export const TAGLINE = '十多年全端開發，近幾年專注 Flutter、自動化測試，和把 AI 帶進團隊的日常開發。';
 
 /** Where the two iThome Ironman series live outside this site. */
 export const ITHOME_SERIES: Record<string, string> = {

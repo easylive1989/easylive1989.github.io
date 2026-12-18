@@ -1,0 +1,125 @@
+---
+import { loadConfig } from '../lib/config';
+import { MY_BOOK, IRONMAN, TAGLINE } from '../lib/profile';
+
+/**
+ * Paul at a glance, the way into the about page now that the masthead has no tabs: his portrait, his name, a line on what
+ * he does and two things he has done. The whole card is one link to 關於我.
+ * - `card`: the full card, beside an article or the list of all articles, and at the end of an article on a narrow screen
+ * - `chip`: one line under an article's title on a narrow screen, where there is no room beside it
+ */
+interface Props {
+  variant?: 'card' | 'chip';
+  /** the small line over his name: 寫這篇的人 beside an article, 部落格作者 beside the list */
+  kicker?: string;
+  class?: string;
+}
+
+const { variant = 'card', kicker = '寫這篇的人', class: extra } = Astro.props;
+const config = loadConfig();
+const BASE = import.meta.env.BASE_URL;
+const href = `${BASE}about/`;
+const avatar = `${BASE}${config.author.avatar}`;
+const prizes = IRONMAN.filter(([, , , , prize]) => prize).length;
+const COUNT = ['', '一', '兩', '三', '四', '五', '六', '七', '八', '九'];
+const facts = [`著有《${MY_BOOK.title}》`, ...(prizes ? [`iThome 鐵人賽佳作${COUNT[prizes] ?? prizes}次`] : [])];
+---
+
+{variant === 'chip' ? (
+  <a class:list={['pf-chip', extra]} href={href} data-about aria-label={`關於 ${config.author.name}`}>
+    <img src={avatar} alt="" width="40" height="40" />
+    <span class="pf-chip-who">
+      <b>{config.author.name}</b>
+      <span>Flutter・自動化測試</span>
+    </span>
+    <span class="pf-chip-go">關於我<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></span>
+  </a>
+) : (
+  <a class:list={['pf-card', extra]} href={href} data-about aria-label={`關於 ${config.author.name}`}>
+    <span class="pf-gate"><img src={avatar} alt="" width="96" height="96" loading="lazy" /></span>
+    <span class="pf-kicker">{kicker}</span>
+    <span class="pf-name">{config.author.name}</span>
+    <span class="pf-tag">{TAGLINE}</span>
+    <span class="pf-facts">
+      {facts.map((f) => <span><i aria-hidden="true"></i>{f}</span>)}
+    </span>
+    <span class="pf-go">認識我<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+  </a>
+)}
+
+<style>
+  /* — the card: the portrait in a small moon gate, as on the about page — */
+  .pf-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 28px 24px 22px;
+    text-align: center;
+    color: var(--ink);
+    text-decoration: none;
+    background: var(--plaster-hi);
+    border: 1px solid rgba(44, 43, 40, 0.16);
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(44, 43, 40, 0.08);
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+  }
+  .pf-card:hover { color: var(--ink); border-color: var(--ink); box-shadow: 0 14px 30px rgba(44, 43, 40, 0.16); transform: translateY(-2px); }
+  .pf-gate {
+    flex: none;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 0 0 6px var(--stone), 0 0 0 7px #7a766f;
+  }
+  .pf-gate img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .pf-kicker { margin-top: 20px; font-family: var(--font-ui); font-size: 12px; letter-spacing: 0.24em; color: var(--muted); }
+  .pf-name { margin-top: 6px; font-size: 24px; font-weight: 600; letter-spacing: 0.04em; }
+  .pf-tag { margin-top: 12px; font-size: 14px; line-height: 1.85; color: var(--stone); }
+  .pf-facts {
+    display: grid;
+    gap: 8px;
+    width: 100%;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(44, 43, 40, 0.12);
+    text-align: left;
+    font-family: var(--font-ui);
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--stone);
+  }
+  .pf-facts > span { display: flex; align-items: baseline; gap: 10px; }
+  .pf-facts i { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--sun); transform: translateY(-2px); }
+  .pf-go { display: flex; align-items: center; gap: 6px; margin-top: 18px; font-family: var(--font-ui); font-size: 14px; letter-spacing: 0.12em; transition: color 0.2s; }
+  .pf-card:hover .pf-go { color: var(--sun); }
+
+  /* — the chip: one line under the title — */
+  .pf-chip {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 56px;
+    box-sizing: border-box;
+    padding: 8px 14px 8px 8px;
+    color: var(--ink);
+    text-decoration: none;
+    background: var(--plaster-hi);
+    border: 1px solid rgba(44, 43, 40, 0.16);
+    border-radius: 30px;
+  }
+  .pf-chip:hover { color: var(--ink); border-color: var(--ink); }
+  .pf-chip img { flex: none; width: 40px; height: 40px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px var(--stone); }
+  .pf-chip-who { display: flex; flex-direction: column; min-width: 0; font-family: var(--font-ui); }
+  .pf-chip-who b { font-size: 15px; font-weight: 700; }
+  .pf-chip-who span { font-size: 12px; color: var(--muted); }
+  .pf-chip-go { display: flex; align-items: center; gap: 4px; margin-left: auto; font-family: var(--font-ui); font-size: 13px; letter-spacing: 0.08em; color: var(--stone); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pf-card, .pf-go { transition: none; }
+    .pf-card:hover { transform: none; }
+  }
+  @media print {
+    .pf-card, .pf-chip { display: none; }
+  }
+</style>

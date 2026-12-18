@@ -26,7 +26,7 @@
   width: fit-content;
   max-width: 100%;
   box-sizing: border-box;
-  margin: 14px 0 0;
+  margin: 0;
   padding: 24px 34px 30px 26px;
   background: rgba(250, 248, 242, 0.94);
   border-radius: 4px;
@@ -289,7 +289,7 @@
   .archive-sheet .search { flex: 1 1 100%; order: 3; }
   /* a phone shows the landscape and goes without the heatmap */
   .archive-sheet .arc-heat { display: none; }
-  .archive-sheet .filter-bar { margin-top: 160px; }
+  .archive-sheet .filter-bar { margin-top: 0; }
   .archive-sheet .arc-scope h1 { font-size: 32px; }
 }
 
