@@ -50,7 +50,13 @@
 }
 
 /* as a field in front of the 小書齋: no sheet of paper, the plots lie on the mist; the seal stays at its corner */
-.archive-sheet .arc-heat.is-field { padding: 10px 26px 6px 0; background: none; box-shadow: none; }
+.archive-sheet .arc-heat.is-field {
+  padding: 34px 26px 4px 0;
+  /* pulled up and left, out of the column, so the field lies just below the 小書齋 in the margin (as far as the margin allows) */
+  margin: -12px 0 0 calc(-1 * clamp(0px, (100vw - 1034px) / 2 - 24px, 120px));
+  background: none;
+  box-shadow: none;
+}
 
 /* — filter bar — */
 .archive-sheet .filter-bar {

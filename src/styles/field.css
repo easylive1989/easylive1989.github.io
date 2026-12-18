@@ -1,6 +1,6 @@
 /* 筆耕 as a field in front of the 小書齋 (QuarterField): plots of turned earth on the mist, rice in ink, heads of grain in ochre.
    Tokens from desk.css. */
-.field { position: relative; margin: 0; width: 560px; max-width: 100%; }
+.field { position: relative; margin: 0; width: 360px; max-width: 100%; }
 .field-view { display: block; width: 100%; height: auto; overflow: visible; }
 .field-view[hidden] { display: none; }
 .field-ridge { fill: none; stroke: var(--ink); stroke-opacity: 0.2; stroke-width: 1.2; stroke-linecap: round; }
@@ -13,10 +13,10 @@
 .field-stalk { stroke: var(--ink); stroke-opacity: 0.8; }
 .field-ear { stroke: #a07c34; stroke-opacity: 0.88; }
 .field-year, .field-season { font-family: var(--font-display); fill: var(--color-neutral-700); }
-.field-season { font-size: 12px; }
+.field-season { font-size: 19px; }
 .field-defs { position: absolute; }
 
-.field-nav { position: absolute; top: -6px; right: 0; z-index: 1; display: flex; align-items: center; gap: 6px; }
+.field-nav { position: absolute; top: -34px; right: 0; z-index: 1; display: flex; align-items: center; gap: 6px; }
 .field-range { min-width: 92px; text-align: center; font-family: var(--font-display); font-size: 13px; letter-spacing: 0.06em; color: var(--color-neutral-700); }
 .field-btn {
   width: 30px; height: 30px; border-radius: 50%;
