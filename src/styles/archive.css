@@ -100,6 +100,19 @@
   border-radius: 50%;
   background: var(--c, var(--color-neutral-500));
 }
+/* a screen wider than a phone: every category is shown, wrapping onto a second line when they don't fit. A row that scrolls
+   sideways with its scrollbar hidden can't be scrolled with a mouse, so only a phone (a finger swipes it) keeps it */
+@media (min-width: 641px) {
+  .archive-sheet .filter-bar { align-items: flex-start; }
+  .archive-sheet .find { margin-top: 3px; }
+  .archive-sheet .chips {
+    flex-wrap: wrap;
+    overflow: visible;
+    padding-right: 0;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
 /* on a category page the bar holds only the search: it sits at the right */
 .archive-sheet.is-scoped .filter-bar { justify-content: flex-end; }
 
