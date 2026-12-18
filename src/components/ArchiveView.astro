@@ -87,8 +87,8 @@ const chipData = allCategories.map((c) => ({
   count: articles.filter((a) => a.category === c.name).length,
   color: catColor(c.name),
 }));
-// 碎碎念 stand as one more category among the chips
-if (notes.length) chipData.push({ name: NOTE_CAT, count: notes.length, color: catColor(NOTE_CAT) });
+// 碎碎念 stand as one more category among the chips, the first after 全部
+if (notes.length) chipData.unshift({ name: NOTE_CAT, count: notes.length, color: catColor(NOTE_CAT) });
 ---
 
 <div class:list={['archive-sheet', { 'is-scoped': isScoped }]} id="top">
