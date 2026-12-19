@@ -14,7 +14,7 @@ interface Props {
   span?: number;
 }
 
-// 筆耕 as a field in front of the 小書齋: a row of plots for each year (the newest nearest), one plot a season.
+// 筆耕 as a field in front of the 小書齋: one year at a time, a plot a season, seen low across the ground; the arrows turn the years.
 // Rice grows in a plot as the quarter's writing did: more clumps and taller for more, and heads of grain from six up;
 // a quarter with nothing written is bare, turned earth. Heights are by the busiest quarter of all the years,
 // so turning back to a busy year shows a taller field.
@@ -84,8 +84,7 @@ function field(years: number[]) {
       title: `${year} ${season} · ${v} ${unit}`,
     };
   }));
-  const yearLabels = years.map((year, r) => { const t = (r + 0.5) / n, p = P(-0.1, t); return { year, x: f(p.x), y: f(p.y + 4), size: f(16 + 5 * sc(t)) }; });
-  return { years, ridge, plots, yearLabels };
+  return { years, ridge, plots };
 }
 const fields = views.map(field);
 const rangeOf = (ys: number[]) => (ys.length > 1 ? `${ys[0]} – ${ys.at(-1)}` : `${ys[0]}`);

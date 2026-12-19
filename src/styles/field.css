@@ -12,7 +12,7 @@
 .field-stalk, .field-ear { fill: none; stroke-linecap: round; filter: url(#field-brush); }
 .field-stalk { stroke: var(--ink); stroke-opacity: 0.8; }
 .field-ear { stroke: #a07c34; stroke-opacity: 0.88; }
-.field-year, .field-season { font-family: var(--font-display); fill: var(--color-neutral-700); }
+.field-season { font-family: var(--font-display); fill: var(--color-neutral-700); }
 .field-season { font-size: 19px; }
 .field-defs { position: absolute; }
 
