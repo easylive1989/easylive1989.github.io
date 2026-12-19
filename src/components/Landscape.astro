@@ -138,7 +138,7 @@ const rain = Array.from({ length: 58 }, (_, i) => ({
       <linearGradient id="fade-far" gradientUnits="userSpaceOnUse" x1="0" y1="250" x2="0" y2="420"><stop offset="0" stop-color="#fff"></stop><stop offset="1" stop-color="#fff" stop-opacity="0"></stop></linearGradient>
       <mask id="mist-far" maskUnits="userSpaceOnUse" x="-120" y="0" width="1680" height="520"><rect x="-120" width="1680" height="520" fill="url(#fade-far)"></rect></mask>
     </defs>
-    <g mask="url(#mist-far)">
+    <g mask="url(#mist-far)" data-ink>
       <!-- the farthest range, palest, behind everything -->
       <path filter="url(#paper-far)" d="M560 430 C600 330 612 262 640 250 C668 240 674 302 700 302 C722 222 760 150 792 148 C826 146 842 230 868 236 C892 200 930 120 968 116 C1006 112 1020 200 1046 210 C1070 170 1100 150 1128 156 C1160 162 1172 230 1196 236 C1222 196 1250 170 1280 176 C1310 182 1332 240 1360 244 C1390 214 1420 196 1440 200 C1470 194 1500 196 1540 204 L1540 430 Z" style="fill: var(--paper-far-1)"></path>
       <path d="M560 430 C600 330 612 262 640 250 C668 240 674 302 700 302 C722 222 760 150 792 148 C826 146 842 230 868 236 C892 200 930 120 968 116 C1006 112 1020 200 1046 210 C1070 170 1100 150 1128 156 C1160 162 1172 230 1196 236 C1222 196 1250 170 1280 176 C1310 182 1332 240 1360 244 C1390 214 1420 196 1440 200 C1470 194 1500 196 1540 204" fill="none" filter="url(#ink-line)" style="stroke: var(--ink-line)" stroke-width="2" stroke-opacity="0.22" stroke-linecap="round"></path>
@@ -191,14 +191,14 @@ const rain = Array.from({ length: 58 }, (_, i) => ({
       <linearGradient id="fade-mid" gradientUnits="userSpaceOnUse" x1="0" y1="330" x2="0" y2="490"><stop offset="0" stop-color="#fff"></stop><stop offset="1" stop-color="#fff" stop-opacity="0"></stop></linearGradient>
       <mask id="mist-mid" maskUnits="userSpaceOnUse" x="-120" y="0" width="1680" height="520"><rect x="-120" width="1680" height="520" fill="url(#fade-mid)"></rect></mask>
     </defs>
-    <g mask="url(#mist-mid)">
+    <g mask="url(#mist-mid)" data-ink>
       <!-- the steep peaks, one sheet, with the pines on their tops cut from it -->
       <g filter="url(#paper-mid)" style="fill: var(--paper-mid)">
         <path d="M700 470 C730 420 742 330 772 318 C800 308 806 380 826 392 C840 330 858 250 896 240 C934 232 940 330 958 350 C976 300 1000 268 1030 270 C1066 274 1070 360 1092 372 C1110 300 1140 262 1176 264 C1214 266 1224 350 1246 360 C1270 330 1300 316 1330 322 C1366 330 1380 380 1404 390 C1420 372 1430 366 1440 364 C1470 360 1500 362 1540 366 L1540 490 L700 490 Z"></path>
-        <path d="M894 242 l-8 -4 l8 -6 l-6 -2 l7 -6 l-4 -2 l5 -7 l5 7 l-4 2 l7 6 l-6 2 l8 6 l-8 4 Z"></path>
-        <path d="M905 246 l-6 -3 l6 -5 l-4 -2 l5 -6 l5 6 l-4 2 l6 5 l-6 3 Z"></path>
-        <path d="M1174 266 l-8 -4 l8 -6 l-6 -2 l7 -6 l-4 -2 l5 -7 l5 7 l-4 2 l7 6 l-6 2 l8 6 l-8 4 Z"></path>
-        <path d="M1029 272 l-6 -3 l6 -5 l-4 -2 l5 -6 l5 6 l-4 2 l6 5 l-6 3 Z"></path>
+        <path data-dry d="M894 242 l-8 -4 l8 -6 l-6 -2 l7 -6 l-4 -2 l5 -7 l5 7 l-4 2 l7 6 l-6 2 l8 6 l-8 4 Z"></path>
+        <path data-dry d="M905 246 l-6 -3 l6 -5 l-4 -2 l5 -6 l5 6 l-4 2 l6 5 l-6 3 Z"></path>
+        <path data-dry d="M1174 266 l-8 -4 l8 -6 l-6 -2 l7 -6 l-4 -2 l5 -7 l5 7 l-4 2 l7 6 l-6 2 l8 6 l-8 4 Z"></path>
+        <path data-dry d="M1029 272 l-6 -3 l6 -5 l-4 -2 l5 -6 l5 6 l-4 2 l6 5 l-6 3 Z"></path>
       </g>
       <!-- the cut edge catching the light -->
       <path d="M700 470 C730 420 742 330 772 318 C800 308 806 380 826 392 C840 330 858 250 896 240 C934 232 940 330 958 350 C976 300 1000 268 1030 270 C1066 274 1070 360 1092 372 C1110 300 1140 262 1176 264 C1214 266 1224 350 1246 360 C1270 330 1300 316 1330 322 C1366 330 1380 380 1404 390 C1420 372 1430 366 1440 364 C1470 360 1500 362 1540 366" fill="none" filter="url(#ink-line)" style="stroke: var(--ink-line)" stroke-width="2.6" stroke-opacity="0.4" stroke-linecap="round"></path>
@@ -267,14 +267,14 @@ const rain = Array.from({ length: 58 }, (_, i) => ({
     </defs>
     <!-- faint strokes on the water below the far hills -->
     <path d="M190 468 h130 M370 484 h96 M110 498 h70 M520 476 h60" fill="none" stroke="#2c2b28" stroke-width="1.4" stroke-opacity="0.1" stroke-linecap="round"></path>
-    <g mask="url(#mist-near)">
+    <g mask="url(#mist-near)" data-ink>
       <path filter="url(#paper-near)" d="M980 520 C1008 474 1038 442 1078 436 C1110 432 1122 460 1150 456 C1190 450 1210 420 1250 418 C1300 416 1322 452 1360 450 C1400 448 1420 430 1440 428 C1470 426 1500 428 1540 432 L1540 540 L980 540 Z" style="fill: var(--paper-near)"></path>
       <path d="M980 520 C1008 474 1038 442 1078 436 C1110 432 1122 460 1150 456 C1190 450 1210 420 1250 418 C1300 416 1322 452 1360 450 C1400 448 1420 430 1440 428 C1470 426 1500 428 1540 432" fill="none" filter="url(#ink-line)" style="stroke: var(--ink-line)" stroke-width="2.8" stroke-opacity="0.45" stroke-linecap="round"></path>
     </g>
   </svg>
   <!-- the pine leaning out from the rock, cut from the darkest paper -->
   <svg class="l-pine" viewBox="0 0 1440 520" preserveAspectRatio="xMaxYMax slice">
-    <g filter="url(#ink-pine)">
+    <g filter="url(#ink-pine)" data-ink="dry">
       <path d="M1256 424 C1248 398 1256 380 1240 362 C1230 350 1214 348 1198 352 L1199 356 C1214 353 1226 356 1234 366 C1248 382 1240 400 1248 424 Z" style="fill: var(--paper-pine)"></path>
       <path d="M1240 370 C1252 360 1262 358 1272 360 L1272 364 C1262 363 1254 366 1243 374 Z" style="fill: var(--paper-pine)"></path>
       <g style="fill: var(--paper-pine-leaf)">

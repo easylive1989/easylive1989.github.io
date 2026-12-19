@@ -479,3 +479,8 @@ html[data-arrive="zoom"] .desk-page > :not(.ink-land, .blog-head) { animation: d
   .blog-head, .blog-head-space, .desk-top, .ink-land, .desk-foot { display: none; }
   html, body.desk-body { background: #fff; }
 }
+
+/* 落墨 (layouts/inkBleed.js): where WebGL can lay the hills in spreading ink, its canvases take the place of the sheets' shapes */
+.ink-land canvas.ink-gl { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 80% 46%; display: none; }
+.ink-land.is-ink-gl canvas.ink-gl { display: block; }
+.ink-land.is-ink-gl [data-ink] { visibility: hidden; }

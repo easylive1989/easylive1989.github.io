@@ -47,7 +47,13 @@ async function zoomTo(href, near) {
   const fx = document.createElement('div');
   fx.className = 'zoom-fx';
   fx.setAttribute('aria-hidden', 'true');
-  if (land) fx.append(land.cloneNode(true));
+  if (land) {
+    const copy = land.cloneNode(true);
+    // the 落墨 canvases (inkBleed.js) are cloned blank: paint the copies from the originals
+    const from = land.querySelectorAll('canvas');
+    copy.querySelectorAll('canvas').forEach((c, i) => { c.width = from[i].width; c.height = from[i].height; c.getContext('2d').drawImage(from[i], 0, 0); });
+    fx.append(copy);
+  }
   document.body.append(fx);
   fx.getBoundingClientRect();
   fx.classList.add('is-on');
