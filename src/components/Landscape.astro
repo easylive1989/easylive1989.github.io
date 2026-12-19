@@ -1,12 +1,13 @@
 ---
 /**
- * The landscape across the top of every blog page, in cut paper (剪紙): far peaks pale, strips of cloud, the red sun with its
- * birds, a range of steep peaks with pines on their tops, and a near rock with a pine leaning out of it. Each is a sheet of paper
- * in the ink study's greys, cut clean along its ridge, a little lighter at the cut edge, and casting a soft shadow on the sheet
- * behind it; each fades into the mist below so the page's words stay on plaster. Only the clouds move, drifting slowly
- * (desk.css). Its colours follow Taipei's time of day (desk.css html[data-tod]). `near` is the same scene
- * with the camera pushed in: the about page's view. The 推進山水 transition (deskFx.js) moves the layers from one to the other,
- * so the two pages join up. Over it hangs Taichung's weather: clear, cloudy, fog, rain, a thunderstorm, or night.
+ * The landscape across the top of every blog page, as an ink painting (山水畫) on silk: far peaks in pale wash, the red sun
+ * with its birds and drifting cloud, a craggy massif built up in texture strokes with moss dots and little pines, mist left
+ * bare between its tiers, and in front a dark rock with old trees leaning out over the water, boats on it. The hills, rock
+ * and trees are pictures painted once, ahead of time (scripts/paint-shanshui.mjs from lib/shanshui.mjs), one per time of
+ * day, so the browser only shows them (desk.css .ink-paint). Its colours follow Taipei's time of day (desk.css
+ * html[data-tod]). `near` is the same scene with the camera pushed in: the about page's view. The 推進山水 transition
+ * (deskFx.js) moves the layers from one to the other, so the two pages join up. Over it hangs Taichung's weather: clear,
+ * cloudy, fog, rain, a thunderstorm, or night.
  */
 import { BREEZE, GROVES, culmPath, culmPoints, feel, groveLeaves } from '../lib/bamboo.mjs';
 
@@ -37,7 +38,7 @@ const rain = Array.from({ length: 58 }, (_, i) => ({
 <div class:list={['ink-land', { 'is-near': near }]} aria-hidden="true">
   <svg class="l-far" viewBox="0 0 1440 520" preserveAspectRatio="xMaxYMax slice">
     <defs>
-      <!-- the paper: a fine grain on every sheet, and the shadow a sheet casts on the one behind, longer the nearer it is -->
+      <!-- ink on paper for the sun: its edge run into the paper, uneven, darker where it dried -->
       <filter id="paper-far" x="-10%" y="-25%" width="120%" height="160%" color-interpolation-filters="sRGB">
         <!-- the edge wanders where the ink ran into the paper -->
         <feTurbulence type="fractalNoise" baseFrequency="0.011 0.028" numOctaves="4" seed="4" result="wander"></feTurbulence>
@@ -62,94 +63,16 @@ const rain = Array.from({ length: 58 }, (_, i) => ({
         <feComposite in="g" in2="core" operator="in" result="gs"></feComposite>
         <feMerge><feMergeNode in="halo"></feMergeNode><feMergeNode in="wash"></feMergeNode><feMergeNode in="rim"></feMergeNode><feMergeNode in="gs"></feMergeNode></feMerge>
       </filter>
-      <filter id="paper-mid" x="-10%" y="-25%" width="120%" height="160%" color-interpolation-filters="sRGB">
-        <!-- the edge wanders where the ink ran into the paper -->
-        <feTurbulence type="fractalNoise" baseFrequency="0.011 0.028" numOctaves="4" seed="9" result="wander"></feTurbulence>
-        <feDisplacementMap in="SourceGraphic" in2="wander" scale="20" xChannelSelector="R" yChannelSelector="G" result="run"></feDisplacementMap>
-        <feGaussianBlur in="run" stdDeviation="1.4" result="core"></feGaussianBlur>
-        <!-- a feathered halo out along the paper's fibres -->
-        <feTurbulence type="fractalNoise" baseFrequency="0.22" numOctaves="2" seed="10" result="fibres"></feTurbulence>
-        <feDisplacementMap in="run" in2="fibres" scale="11" xChannelSelector="R" yChannelSelector="B" result="feather"></feDisplacementMap>
-        <feGaussianBlur in="feather" stdDeviation="3.7" result="feather-soft"></feGaussianBlur>
-        <feComponentTransfer in="feather-soft" result="halo"><feFuncA type="linear" slope="0.45"></feFuncA></feComponentTransfer>
-        <!-- the wash is uneven: thicker ink in some places, thinner in others -->
-        <feTurbulence type="fractalNoise" baseFrequency="0.006 0.018" numOctaves="3" seed="11" result="pool"></feTurbulence>
-        <feColorMatrix in="pool" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.3 0 0 0 0.25" result="pool-a"></feColorMatrix>
-        <feComposite in="core" in2="pool-a" operator="in" result="wash"></feComposite>
-        <!-- and where the water dried, the ink gathered in a darker rim -->
-        <feGaussianBlur in="core" stdDeviation="7" result="inner"></feGaussianBlur>
-        <feComposite in="core" in2="inner" operator="out" result="edge"></feComposite>
-        <feColorMatrix in="edge" type="matrix" values="0.55 0 0 0 0  0 0.55 0 0 0  0 0 0.55 0 0  0 0 0 1.1 0" result="rim"></feColorMatrix>
-        <!-- the paper's grain through the ink -->
-        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="12" result="grain"></feTurbulence>
-        <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0.17  0 0 0 0 0.16  0 0 0 0 0.15  0 0 0 0.12 0" result="g"></feColorMatrix>
-        <feComposite in="g" in2="core" operator="in" result="gs"></feComposite>
-        <feMerge><feMergeNode in="halo"></feMergeNode><feMergeNode in="wash"></feMergeNode><feMergeNode in="rim"></feMergeNode><feMergeNode in="gs"></feMergeNode></feMerge>
-      </filter>
-      <filter id="paper-near" x="-10%" y="-25%" width="120%" height="160%" color-interpolation-filters="sRGB">
-        <!-- the edge wanders where the ink ran into the paper -->
-        <feTurbulence type="fractalNoise" baseFrequency="0.011 0.028" numOctaves="4" seed="13" result="wander"></feTurbulence>
-        <feDisplacementMap in="SourceGraphic" in2="wander" scale="22" xChannelSelector="R" yChannelSelector="G" result="run"></feDisplacementMap>
-        <feGaussianBlur in="run" stdDeviation="1.6" result="core"></feGaussianBlur>
-        <!-- a feathered halo out along the paper's fibres -->
-        <feTurbulence type="fractalNoise" baseFrequency="0.22" numOctaves="2" seed="14" result="fibres"></feTurbulence>
-        <feDisplacementMap in="run" in2="fibres" scale="12" xChannelSelector="R" yChannelSelector="B" result="feather"></feDisplacementMap>
-        <feGaussianBlur in="feather" stdDeviation="4.0" result="feather-soft"></feGaussianBlur>
-        <feComponentTransfer in="feather-soft" result="halo"><feFuncA type="linear" slope="0.45"></feFuncA></feComponentTransfer>
-        <!-- the wash is uneven: thicker ink in some places, thinner in others -->
-        <feTurbulence type="fractalNoise" baseFrequency="0.006 0.018" numOctaves="3" seed="15" result="pool"></feTurbulence>
-        <feColorMatrix in="pool" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.3 0 0 0 0.25" result="pool-a"></feColorMatrix>
-        <feComposite in="core" in2="pool-a" operator="in" result="wash"></feComposite>
-        <!-- and where the water dried, the ink gathered in a darker rim -->
-        <feGaussianBlur in="core" stdDeviation="7" result="inner"></feGaussianBlur>
-        <feComposite in="core" in2="inner" operator="out" result="edge"></feComposite>
-        <feColorMatrix in="edge" type="matrix" values="0.55 0 0 0 0  0 0.55 0 0 0  0 0 0.55 0 0  0 0 0 1.2 0" result="rim"></feColorMatrix>
-        <!-- the paper's grain through the ink -->
-        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="16" result="grain"></feTurbulence>
-        <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0.17  0 0 0 0 0.16  0 0 0 0 0.15  0 0 0 0.14 0" result="g"></feColorMatrix>
-        <feComposite in="g" in2="core" operator="in" result="gs"></feComposite>
-        <feMerge><feMergeNode in="halo"></feMergeNode><feMergeNode in="wash"></feMergeNode><feMergeNode in="rim"></feMergeNode><feMergeNode in="gs"></feMergeNode></feMerge>
-      </filter>
-      <!-- a ridge line laid with the brush: it wavers, thickens and breaks -->
-      <filter id="ink-line" x="-5%" y="-20%" width="110%" height="140%" color-interpolation-filters="sRGB">
-        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="31" result="w"></feTurbulence>
-        <feDisplacementMap in="SourceGraphic" in2="w" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"></feDisplacementMap>
-        <feTurbulence type="fractalNoise" baseFrequency="0.02 0.08" numOctaves="2" seed="32" result="dry"></feTurbulence>
-        <feColorMatrix in="dry" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.2 0 0 0 -0.55" result="dry-a"></feColorMatrix>
-        <feComposite in="d" in2="dry-a" operator="in" result="broken"></feComposite>
-        <feGaussianBlur in="broken" stdDeviation="0.8"></feGaussianBlur>
-      </filter>
-      <!-- the pine, drawn wet on wet but close: a crisp stroke with a little ink run out round it -->
-      <filter id="ink-pine" x="-10%" y="-20%" width="120%" height="140%" color-interpolation-filters="sRGB">
-        <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" seed="51" result="w"></feTurbulence>
-        <feDisplacementMap in="SourceGraphic" in2="w" scale="4" xChannelSelector="R" yChannelSelector="G" result="d"></feDisplacementMap>
-        <feGaussianBlur in="d" stdDeviation="0.5" result="core"></feGaussianBlur>
-        <feGaussianBlur in="d" stdDeviation="2.5" result="soft"></feGaussianBlur>
-        <feComponentTransfer in="soft" result="halo"><feFuncA type="linear" slope="0.5"></feFuncA></feComponentTransfer>
-        <feMerge><feMergeNode in="halo"></feMergeNode><feMergeNode in="core"></feMergeNode></feMerge>
-      </filter>
       <!-- clouds left as bare paper, their edges lost in the wet -->
       <filter id="ink-cloud" x="-10%" y="-60%" width="120%" height="220%" color-interpolation-filters="sRGB">
         <feTurbulence type="fractalNoise" baseFrequency="0.012 0.05" numOctaves="3" seed="41" result="w"></feTurbulence>
         <feDisplacementMap in="SourceGraphic" in2="w" scale="18" xChannelSelector="R" yChannelSelector="G" result="d"></feDisplacementMap>
         <feGaussianBlur in="d" stdDeviation="5"></feGaussianBlur>
       </filter>
-      <!-- each sheet fades into the mist at its foot: solid paper above, plaster below -->
-      <linearGradient id="fade-far" gradientUnits="userSpaceOnUse" x1="0" y1="250" x2="0" y2="420"><stop offset="0" stop-color="#fff"></stop><stop offset="1" stop-color="#fff" stop-opacity="0"></stop></linearGradient>
-      <mask id="mist-far" maskUnits="userSpaceOnUse" x="-120" y="0" width="1680" height="520"><rect x="-120" width="1680" height="520" fill="url(#fade-far)"></rect></mask>
     </defs>
-    <g mask="url(#mist-far)" data-ink>
-      <!-- the farthest range, palest, behind everything -->
-      <path filter="url(#paper-far)" d="M560 430 C600 330 612 262 640 250 C668 240 674 302 700 302 C722 222 760 150 792 148 C826 146 842 230 868 236 C892 200 930 120 968 116 C1006 112 1020 200 1046 210 C1070 170 1100 150 1128 156 C1160 162 1172 230 1196 236 C1222 196 1250 170 1280 176 C1310 182 1332 240 1360 244 C1390 214 1420 196 1440 200 C1470 194 1500 196 1540 204 L1540 430 Z" style="fill: var(--paper-far-1)"></path>
-      <path d="M560 430 C600 330 612 262 640 250 C668 240 674 302 700 302 C722 222 760 150 792 148 C826 146 842 230 868 236 C892 200 930 120 968 116 C1006 112 1020 200 1046 210 C1070 170 1100 150 1128 156 C1160 162 1172 230 1196 236 C1222 196 1250 170 1280 176 C1310 182 1332 240 1360 244 C1390 214 1420 196 1440 200 C1470 194 1500 196 1540 204" fill="none" filter="url(#ink-line)" style="stroke: var(--ink-line)" stroke-width="2" stroke-opacity="0.22" stroke-linecap="round"></path>
-      <!-- the low hills on the left, behind the 小書齋 -->
-      <path filter="url(#paper-far)" d="M-80 400 C-40 394 -20 390 0 384 C80 344 140 334 200 350 C260 364 300 326 360 320 C420 314 470 352 520 362 C560 370 600 390 620 430 L-80 430 Z" style="fill: var(--paper-far-2)"></path>
-      <path d="M-80 400 C-40 394 -20 390 0 384 C80 344 140 334 200 350 C260 364 300 326 360 320 C420 314 470 352 520 362 C560 370 600 390 620 430" fill="none" filter="url(#ink-line)" style="stroke: var(--ink-line)" stroke-width="2" stroke-opacity="0.22" stroke-linecap="round"></path>
-      <!-- a lower ridge in front of the far range, one sheet nearer -->
-      <path filter="url(#paper-far)" d="M600 440 C640 380 680 330 720 324 C760 318 780 360 812 362 C850 330 880 300 920 302 C960 304 990 350 1024 352 C1060 340 1090 306 1130 304 C1170 302 1200 344 1236 348 C1270 326 1310 300 1350 302 C1390 304 1416 330 1440 338 C1470 346 1500 350 1540 352 L1540 440 Z" style="fill: var(--paper-far-3)"></path>
-      <path d="M600 440 C640 380 680 330 720 324 C760 318 780 360 812 362 C850 330 880 300 920 302 C960 304 990 350 1024 352 C1060 340 1090 306 1130 304 C1170 302 1200 344 1236 348 C1270 326 1310 300 1350 302 C1390 304 1416 330 1440 338 C1470 346 1500 350 1540 352" fill="none" filter="url(#ink-line)" style="stroke: var(--ink-line)" stroke-width="2" stroke-opacity="0.22" stroke-linecap="round"></path>
-    </g>
   </svg>
+  <!-- the far peaks, the low hills behind the 小書齋 and the boats on the water, painted in ink (lib/shanshui.mjs) -->
+  <i class="ink-paint l-far"></i>
   <!-- strips of cloud across the sky, cut in long waves like the hills, drifting slowly -->
   <svg class="l-cloud" viewBox="0 0 1440 520" preserveAspectRatio="xMaxYMax slice">
     <g filter="url(#ink-cloud)" style="fill: var(--paper-cloud)" opacity="0.85">
@@ -186,24 +109,8 @@ const rain = Array.from({ length: 58 }, (_, i) => ({
       <g class="w-cloud"><rect x="-240" y="0" width="1920" height="400" fill="url(#sky-cloud)" filter="url(#sky-ink)"></rect></g>
     </g>
   </svg>
-  <svg class="l-mid" viewBox="0 0 1440 520" preserveAspectRatio="xMaxYMax slice">
-    <defs>
-      <linearGradient id="fade-mid" gradientUnits="userSpaceOnUse" x1="0" y1="330" x2="0" y2="490"><stop offset="0" stop-color="#fff"></stop><stop offset="1" stop-color="#fff" stop-opacity="0"></stop></linearGradient>
-      <mask id="mist-mid" maskUnits="userSpaceOnUse" x="-120" y="0" width="1680" height="520"><rect x="-120" width="1680" height="520" fill="url(#fade-mid)"></rect></mask>
-    </defs>
-    <g mask="url(#mist-mid)" data-ink>
-      <!-- the steep peaks, one sheet, with the pines on their tops cut from it -->
-      <g filter="url(#paper-mid)" style="fill: var(--paper-mid)">
-        <path d="M700 470 C730 420 742 330 772 318 C800 308 806 380 826 392 C840 330 858 250 896 240 C934 232 940 330 958 350 C976 300 1000 268 1030 270 C1066 274 1070 360 1092 372 C1110 300 1140 262 1176 264 C1214 266 1224 350 1246 360 C1270 330 1300 316 1330 322 C1366 330 1380 380 1404 390 C1420 372 1430 366 1440 364 C1470 360 1500 362 1540 366 L1540 490 L700 490 Z"></path>
-        <path data-dry d="M894 242 l-8 -4 l8 -6 l-6 -2 l7 -6 l-4 -2 l5 -7 l5 7 l-4 2 l7 6 l-6 2 l8 6 l-8 4 Z"></path>
-        <path data-dry d="M905 246 l-6 -3 l6 -5 l-4 -2 l5 -6 l5 6 l-4 2 l6 5 l-6 3 Z"></path>
-        <path data-dry d="M1174 266 l-8 -4 l8 -6 l-6 -2 l7 -6 l-4 -2 l5 -7 l5 7 l-4 2 l7 6 l-6 2 l8 6 l-8 4 Z"></path>
-        <path data-dry d="M1029 272 l-6 -3 l6 -5 l-4 -2 l5 -6 l5 6 l-4 2 l6 5 l-6 3 Z"></path>
-      </g>
-      <!-- the cut edge catching the light -->
-      <path d="M700 470 C730 420 742 330 772 318 C800 308 806 380 826 392 C840 330 858 250 896 240 C934 232 940 330 958 350 C976 300 1000 268 1030 270 C1066 274 1070 360 1092 372 C1110 300 1140 262 1176 264 C1214 266 1224 350 1246 360 C1270 330 1300 316 1330 322 C1366 330 1380 380 1404 390 C1420 372 1430 366 1440 364 C1470 360 1500 362 1540 366" fill="none" filter="url(#ink-line)" style="stroke: var(--ink-line)" stroke-width="2.6" stroke-opacity="0.4" stroke-linecap="round"></path>
-    </g>
-  </svg>
+  <!-- the main massif, painted -->
+  <i class="ink-paint l-mid"></i>
   <!-- 小書齋: a little study by the water at the foot of the far hills on the left, beside the page's words, half lost in a drift
        of mist: its roof and a grove of bamboo beside it in mid ink, its walls going into the mist, and below it a landing and a skiff coming
        out of the mist, faint. At night its lamp glows through the mist. -->
@@ -261,30 +168,11 @@ const rain = Array.from({ length: 58 }, (_, i) => ({
     </g>
   </svg>
   <svg class="l-near" viewBox="0 0 1440 520" preserveAspectRatio="xMaxYMax slice">
-    <defs>
-      <linearGradient id="fade-near" gradientUnits="userSpaceOnUse" x1="0" y1="420" x2="0" y2="505"><stop offset="0" stop-color="#fff"></stop><stop offset="1" stop-color="#fff" stop-opacity="0"></stop></linearGradient>
-      <mask id="mist-near" maskUnits="userSpaceOnUse" x="-120" y="0" width="1680" height="560"><rect x="-120" width="1680" height="560" fill="url(#fade-near)"></rect></mask>
-    </defs>
     <!-- faint strokes on the water below the far hills -->
     <path d="M190 468 h130 M370 484 h96 M110 498 h70 M520 476 h60" fill="none" stroke="#2c2b28" stroke-width="1.4" stroke-opacity="0.1" stroke-linecap="round"></path>
-    <g mask="url(#mist-near)" data-ink>
-      <path filter="url(#paper-near)" d="M980 520 C1008 474 1038 442 1078 436 C1110 432 1122 460 1150 456 C1190 450 1210 420 1250 418 C1300 416 1322 452 1360 450 C1400 448 1420 430 1440 428 C1470 426 1500 428 1540 432 L1540 540 L980 540 Z" style="fill: var(--paper-near)"></path>
-      <path d="M980 520 C1008 474 1038 442 1078 436 C1110 432 1122 460 1150 456 C1190 450 1210 420 1250 418 C1300 416 1322 452 1360 450 C1400 448 1420 430 1440 428 C1470 426 1500 428 1540 432" fill="none" filter="url(#ink-line)" style="stroke: var(--ink-line)" stroke-width="2.8" stroke-opacity="0.45" stroke-linecap="round"></path>
-    </g>
   </svg>
-  <!-- the pine leaning out from the rock, cut from the darkest paper -->
-  <svg class="l-pine" viewBox="0 0 1440 520" preserveAspectRatio="xMaxYMax slice">
-    <g filter="url(#ink-pine)" data-ink="dry">
-      <path d="M1256 424 C1248 398 1256 380 1240 362 C1230 350 1214 348 1198 352 L1199 356 C1214 353 1226 356 1234 366 C1248 382 1240 400 1248 424 Z" style="fill: var(--paper-pine)"></path>
-      <path d="M1240 370 C1252 360 1262 358 1272 360 L1272 364 C1262 363 1254 366 1243 374 Z" style="fill: var(--paper-pine)"></path>
-      <g style="fill: var(--paper-pine-leaf)">
-        <path d="M1166 354 C1170 344 1184 338 1198 339 C1212 336 1226 340 1230 348 C1226 352 1222 356 1216 355 C1212 359 1206 359 1202 356 C1196 360 1190 360 1186 357 C1180 360 1172 359 1166 354 Z"></path>
-        <path d="M1198 340 C1204 330 1218 325 1232 327 C1244 327 1250 334 1246 340 C1240 343 1236 342 1232 344 C1226 347 1220 345 1216 344 C1210 346 1202 345 1198 340 Z"></path>
-        <path d="M1248 360 C1254 351 1268 347 1282 349 C1292 350 1296 357 1290 362 C1284 364 1280 363 1276 365 C1270 367 1264 365 1260 364 C1254 366 1250 364 1248 360 Z"></path>
-      </g>
-      <path d="M1172 351 C1186 352 1204 351 1220 348 M1206 339 C1218 339 1230 338 1240 338 M1256 357 C1266 358 1276 358 1286 356" fill="none" style="stroke: var(--paper-pine-vein)" stroke-width="1" stroke-linecap="round"></path>
-    </g>
-  </svg>
+  <!-- the near rock and its old trees, painted -->
+  <i class="ink-paint l-near"></i>
   <i class="l-mist"></i>
   <!-- the weather over the whole scene: night's wash, fog drifting, ink rain, a lightning flash -->
   <i class="w-night"></i>

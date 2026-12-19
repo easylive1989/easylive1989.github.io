@@ -119,7 +119,6 @@ html {
      scene's foot, so the page's words below are always on plaster. — */
 :root {
   --ink-line: #2c2b28;
-  --ink-rgb: 52 36 32; --ink-tone: 1.15; --silk-rgb: 238 214 192;
   --paper-mist: #f3d7bd;
   --paper-sky: linear-gradient(#cdbfb4 0%, #dcc6b6 30%, #ebc8a8 58%, #f1dcc4 78%, #f2f0eb 100%);
   --paper-far-1: #9b90b0; --paper-far-2: #958aaa; --paper-far-3: #81779c; --paper-far-edge: #e8c8cc;
@@ -131,7 +130,6 @@ html {
 /* 清晨 is fresh where 黃昏 is warm: a pale sky going peach-gold at the hills, the sheets in the soft greens of hills at
    first light, a low gold sun, and the morning mist lying in the valleys */
 html[data-tod="dawn"] {
-  --ink-rgb: 40 40 36; --silk-rgb: 236 230 214;
   --paper-mist: #f4eadb;
   --paper-sky: linear-gradient(#dcdcd0 0%, #e7e3d3 34%, #f0e0c8 62%, #f3eadb 82%, #f2f0eb 100%);
   --paper-far-1: #c4d0c4; --paper-far-2: #bccabd; --paper-far-3: #a9bbab; --paper-far-edge: #f3f6ee;
@@ -141,7 +139,6 @@ html[data-tod="dawn"] {
   --paper-pine: #2d4436; --paper-pine-leaf: #385241; --paper-pine-vein: #5f7c69;
 }
 html[data-tod="day"] {
-  --ink-rgb: 38 35 31; --silk-rgb: 236 231 219;
   --paper-mist: #f0efea;
   --paper-sky: linear-gradient(#e2dccb 0%, #e8e2d2 34%, #ece7da 64%, #f0ede4 84%, #f2f0eb 100%);
   --paper-far-1: #c6ced2; --paper-far-2: #bfc8cb; --paper-far-3: #adb8bd; --paper-far-edge: #eef2f2;
@@ -151,7 +148,6 @@ html[data-tod="day"] {
   --paper-pine: #3a434a; --paper-pine-leaf: #46515a; --paper-pine-vein: #6a7680;
 }
 html[data-tod="night"] {
-  --ink-rgb: 22 21 30; --ink-tone: 1.3; --silk-rgb: 112 108 118;
   --paper-mist: #c2bac3;
   --paper-sky: linear-gradient(#4a4858 0%, #5c5968 30%, #7d7883 58%, #b9b3b2 82%, #f2f0eb 100%);
   --paper-far-1: #5f5a79; --paper-far-2: #5a5573; --paper-far-3: #4f4a69; --paper-far-edge: #8a84a6;
@@ -484,10 +480,23 @@ html[data-arrive="zoom"] .desk-page > :not(.ink-land, .blog-head) { animation: d
   html, body.desk-body { background: #fff; }
 }
 
-/* 山水畫 (layouts/inkPainting.js, lib/shanshui.mjs): the hills painted in ink on canvases, which take the place of the sheets'
-   shapes. Without script the SVG sheets stay. On the first page of a visit the sheets come in far to near. */
-.ink-land canvas.ink-paint { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 80% 46%; transition: opacity 1.4s ease; }
-.ink-land.is-painted [data-ink] { visibility: hidden; }
-.ink-land.is-laying canvas.ink-paint { opacity: 0; transition: none; }
-.ink-land canvas.l-mid { transition-delay: 0.5s; }
-.ink-land canvas.l-near { transition-delay: 1s; }
+/* 山水畫: the hills, rock and trees, painted ahead of time (scripts/paint-shanshui.mjs), one set of pictures per time of day.
+   Each picture is the whole viewBox, placed the way the SVG sheets are (xMaxYMax slice); only the time of day's set loads.
+   On the first page of a visit they come in far to near, as if laid down (DeskLayout sets data-ink-lay). */
+.ink-land .ink-paint { position: absolute; inset: 0; background: no-repeat right bottom / cover; transform-origin: 80% 46%; }
+.ink-land .ink-paint.l-far { background-image: url(/shanshui/dusk-far@2x.webp); background-image: image-set(url(/shanshui/dusk-far@1x.webp) 1x, url(/shanshui/dusk-far@2x.webp) 2x); }
+.ink-land .ink-paint.l-mid { background-image: url(/shanshui/dusk-mid@2x.webp); background-image: image-set(url(/shanshui/dusk-mid@1x.webp) 1x, url(/shanshui/dusk-mid@2x.webp) 2x); }
+.ink-land .ink-paint.l-near { background-image: url(/shanshui/dusk-near@2x.webp); background-image: image-set(url(/shanshui/dusk-near@1x.webp) 1x, url(/shanshui/dusk-near@2x.webp) 2x); }
+html[data-tod="dawn"] .ink-land .ink-paint.l-far { background-image: url(/shanshui/dawn-far@2x.webp); background-image: image-set(url(/shanshui/dawn-far@1x.webp) 1x, url(/shanshui/dawn-far@2x.webp) 2x); }
+html[data-tod="dawn"] .ink-land .ink-paint.l-mid { background-image: url(/shanshui/dawn-mid@2x.webp); background-image: image-set(url(/shanshui/dawn-mid@1x.webp) 1x, url(/shanshui/dawn-mid@2x.webp) 2x); }
+html[data-tod="dawn"] .ink-land .ink-paint.l-near { background-image: url(/shanshui/dawn-near@2x.webp); background-image: image-set(url(/shanshui/dawn-near@1x.webp) 1x, url(/shanshui/dawn-near@2x.webp) 2x); }
+html[data-tod="day"] .ink-land .ink-paint.l-far { background-image: url(/shanshui/day-far@2x.webp); background-image: image-set(url(/shanshui/day-far@1x.webp) 1x, url(/shanshui/day-far@2x.webp) 2x); }
+html[data-tod="day"] .ink-land .ink-paint.l-mid { background-image: url(/shanshui/day-mid@2x.webp); background-image: image-set(url(/shanshui/day-mid@1x.webp) 1x, url(/shanshui/day-mid@2x.webp) 2x); }
+html[data-tod="day"] .ink-land .ink-paint.l-near { background-image: url(/shanshui/day-near@2x.webp); background-image: image-set(url(/shanshui/day-near@1x.webp) 1x, url(/shanshui/day-near@2x.webp) 2x); }
+html[data-tod="night"] .ink-land .ink-paint.l-far { background-image: url(/shanshui/night-far@2x.webp); background-image: image-set(url(/shanshui/night-far@1x.webp) 1x, url(/shanshui/night-far@2x.webp) 2x); }
+html[data-tod="night"] .ink-land .ink-paint.l-mid { background-image: url(/shanshui/night-mid@2x.webp); background-image: image-set(url(/shanshui/night-mid@1x.webp) 1x, url(/shanshui/night-mid@2x.webp) 2x); }
+html[data-tod="night"] .ink-land .ink-paint.l-near { background-image: url(/shanshui/night-near@2x.webp); background-image: image-set(url(/shanshui/night-near@1x.webp) 1x, url(/shanshui/night-near@2x.webp) 2x); }
+html[data-ink-lay] .ink-land .ink-paint { animation: ink-lay 1.4s ease both; }
+html[data-ink-lay] .ink-land .ink-paint.l-mid { animation-delay: 0.5s; }
+html[data-ink-lay] .ink-land .ink-paint.l-near { animation-delay: 1s; }
+@keyframes ink-lay { from { opacity: 0; } }
