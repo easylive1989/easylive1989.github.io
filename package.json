@@ -19,7 +19,6 @@
     "yaml": "^2.8.2"
   },
   "devDependencies": {
-    "@astrojs/sitemap": "^3.7.0",
-    "@napi-rs/canvas": "^1.2.1"
+    "@astrojs/sitemap": "^3.7.0"
   }
 }
