@@ -118,8 +118,10 @@ html {
      head): 清晨 dawn 5–8, 白天 day 8–16, 黃昏 dusk 16–19, 夜晚 night 19–5. Without it, dusk. Every sky ends in the plaster at the
      scene's foot, so the page's words below are always on plaster. — */
 :root {
+  --ink-line: #2c2b28;
+  --ink-rgb: 52 36 32; --ink-tone: 1.15; --silk-rgb: 238 214 192;
   --paper-mist: #f3d7bd;
-  --paper-sky: linear-gradient(#9f95bb 0%, #c4a5bd 30%, #eab08f 58%, #f2cdae 78%, #f2f0eb 100%);
+  --paper-sky: linear-gradient(#cdbfb4 0%, #dcc6b6 30%, #ebc8a8 58%, #f1dcc4 78%, #f2f0eb 100%);
   --paper-far-1: #9b90b0; --paper-far-2: #958aaa; --paper-far-3: #81779c; --paper-far-edge: #e8c8cc;
   --paper-cloud: #f2c6b4; --paper-sun: #e2603b;
   --paper-mid: #5e5578; --paper-mid-edge: #b39fbe;
@@ -129,8 +131,9 @@ html {
 /* 清晨 is fresh where 黃昏 is warm: a pale sky going peach-gold at the hills, the sheets in the soft greens of hills at
    first light, a low gold sun, and the morning mist lying in the valleys */
 html[data-tod="dawn"] {
+  --ink-rgb: 40 40 36; --silk-rgb: 236 230 214;
   --paper-mist: #f4eadb;
-  --paper-sky: linear-gradient(#d3dfdc 0%, #e6e4d8 34%, #f6dcc0 62%, #f6e8d8 82%, #f2f0eb 100%);
+  --paper-sky: linear-gradient(#dcdcd0 0%, #e7e3d3 34%, #f0e0c8 62%, #f3eadb 82%, #f2f0eb 100%);
   --paper-far-1: #c4d0c4; --paper-far-2: #bccabd; --paper-far-3: #a9bbab; --paper-far-edge: #f3f6ee;
   --paper-cloud: #fff6ea; --paper-sun: #f0b259;
   --paper-mid: #86a18f; --paper-mid-edge: #d6e3d6;
@@ -138,8 +141,9 @@ html[data-tod="dawn"] {
   --paper-pine: #2d4436; --paper-pine-leaf: #385241; --paper-pine-vein: #5f7c69;
 }
 html[data-tod="day"] {
+  --ink-rgb: 38 35 31; --silk-rgb: 236 231 219;
   --paper-mist: #f0efea;
-  --paper-sky: linear-gradient(#c5d3dc 0%, #d8e1e4 34%, #e8ebe7 64%, #f0efea 84%, #f2f0eb 100%);
+  --paper-sky: linear-gradient(#e2dccb 0%, #e8e2d2 34%, #ece7da 64%, #f0ede4 84%, #f2f0eb 100%);
   --paper-far-1: #c6ced2; --paper-far-2: #bfc8cb; --paper-far-3: #adb8bd; --paper-far-edge: #eef2f2;
   --paper-cloud: #fbfbf8; --paper-sun: #c8402f;
   --paper-mid: #8c989f; --paper-mid-edge: #d6dee1;
@@ -147,8 +151,9 @@ html[data-tod="day"] {
   --paper-pine: #3a434a; --paper-pine-leaf: #46515a; --paper-pine-vein: #6a7680;
 }
 html[data-tod="night"] {
+  --ink-rgb: 22 21 30; --ink-tone: 1.3; --silk-rgb: 112 108 118;
   --paper-mist: #c2bac3;
-  --paper-sky: linear-gradient(#4a4764 0%, #5d5878 30%, #7d7591 58%, #b8b0bb 82%, #f2f0eb 100%);
+  --paper-sky: linear-gradient(#4a4858 0%, #5c5968 30%, #7d7883 58%, #b9b3b2 82%, #f2f0eb 100%);
   --paper-far-1: #5f5a79; --paper-far-2: #5a5573; --paper-far-3: #4f4a69; --paper-far-edge: #8a84a6;
   --paper-cloud: #8e88a3; --paper-sun: #e8834f;
   --paper-mid: #3e3a55; --paper-mid-edge: #6f6990;
@@ -478,3 +483,11 @@ html[data-arrive="zoom"] .desk-page > :not(.ink-land, .blog-head) { animation: d
   .blog-head, .blog-head-space, .desk-top, .ink-land, .desk-foot { display: none; }
   html, body.desk-body { background: #fff; }
 }
+
+/* 山水畫 (layouts/inkPainting.js, lib/shanshui.mjs): the hills painted in ink on canvases, which take the place of the sheets'
+   shapes. Without script the SVG sheets stay. On the first page of a visit the sheets come in far to near. */
+.ink-land canvas.ink-paint { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 80% 46%; transition: opacity 1.4s ease; }
+.ink-land.is-painted [data-ink] { visibility: hidden; }
+.ink-land.is-laying canvas.ink-paint { opacity: 0; transition: none; }
+.ink-land canvas.l-mid { transition-delay: 0.5s; }
+.ink-land canvas.l-near { transition-delay: 1s; }
