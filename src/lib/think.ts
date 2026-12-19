@@ -187,8 +187,13 @@ async function highlight(code: string, lang: string): Promise<string> {
 export async function drawThink(markdown: string, title = ''): Promise<Content> {
   const { hrefs } = await load();
   const BASE = (import.meta.env?.BASE_URL ?? '/').replace(/\/$/, '');
+  // marked walks every picture at once (Promise.all), so downloads finish in any order: keep the one earliest in the body,
+  // by the order the walk reached it, not the one that finished first
   let firstImage: string | null = null;
+  let firstAt = Infinity;
+  let seen = 0;
   const media = async (src: string, alt: string) => {
+    const at = seen++;
     const video = /^\/api\/videos\/([A-Za-z0-9_-]+)$/.exec(src);
     if (video) {
       const local = await download(src, video[1]);
@@ -201,7 +206,7 @@ export async function drawThink(markdown: string, title = ''): Promise<Content> 
       const local = await download(src, file[1]);
       if (!local) return '';
       const out = await responsiveImage(local);
-      firstImage ??= local;
+      if (at < firstAt) { firstAt = at; firstImage = local; }
       url = `${BASE}${out.src}`;
       const srcset = out.variants.length > 1 ? out.variants.map((v) => `${BASE}${v.src} ${v.width}w`).join(', ') : '';
       extra = `${srcset ? ` srcset="${attr(srcset)}" sizes="${IMAGE_SIZES}"` : ''}${out.width ? ` width="${out.width}" height="${out.height}"` : ''}`;
