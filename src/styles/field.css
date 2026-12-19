@@ -1,0 +1,27 @@
+/* 筆耕 as a field in front of the 小書齋 (QuarterField): plots of turned earth on the mist, rice in ink, heads of grain in ochre.
+   Tokens from desk.css. */
+.field { position: relative; margin: 0; width: 340px; max-width: 100%; }
+.field-view { display: block; width: 100%; height: auto; overflow: visible; }
+.field-view[hidden] { display: none; }
+.field-ridge { fill: none; stroke: var(--ink); stroke-opacity: 0.2; stroke-width: 1.2; stroke-linecap: round; }
+.field-hit { fill: transparent; }
+.field-soil { fill: rgba(112, 92, 60, 0.06); stroke: transparent; stroke-width: 1.2; transition: stroke 0.2s; }
+.field-soil.is-planted { fill: rgba(112, 92, 60, 0.13); }
+.field-plot:hover .field-soil { stroke: rgba(44, 43, 40, 0.5); }
+.field-furrow { fill: none; stroke: #5a4a30; stroke-opacity: 0.16; stroke-width: 1; stroke-linecap: round; }
+.field-stalk, .field-ear { fill: none; stroke-linecap: round; filter: url(#field-brush); }
+.field-stalk { stroke: var(--ink); stroke-opacity: 0.8; }
+.field-ear { stroke: #a07c34; stroke-opacity: 0.88; }
+.field-season { font-family: var(--font-display); fill: var(--color-neutral-700); }
+.field-season { font-size: 19px; }
+.field-defs { position: absolute; }
+
+.field-nav { position: absolute; top: calc(50% - 15px); left: calc(100% + 40px); z-index: 1; display: flex; align-items: center; gap: 6px; }
+.field-range { min-width: 48px; text-align: center; font-family: var(--font-display); font-size: 13px; letter-spacing: 0.06em; color: var(--color-neutral-700); }
+.field-btn {
+  width: 30px; height: 30px; border-radius: 50%;
+  border: 1px solid rgba(44, 43, 40, 0.22); background: rgba(250, 248, 242, 0.7);
+  color: var(--ink); font-size: 16px; line-height: 1; cursor: pointer;
+}
+.field-btn:hover:not(:disabled) { background: var(--ink); color: #f6f1e4; }
+.field-btn:disabled { opacity: 0.3; cursor: default; }
