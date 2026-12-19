@@ -118,6 +118,7 @@ html {
      head): 清晨 dawn 5–8, 白天 day 8–16, 黃昏 dusk 16–19, 夜晚 night 19–5. Without it, dusk. Every sky ends in the plaster at the
      scene's foot, so the page's words below are always on plaster. — */
 :root {
+  --ink-line: #2c2b28;
   --paper-mist: #f3d7bd;
   --paper-sky: linear-gradient(#9f95bb 0%, #c4a5bd 30%, #eab08f 58%, #f2cdae 78%, #f2f0eb 100%);
   --paper-far-1: #9b90b0; --paper-far-2: #958aaa; --paper-far-3: #81779c; --paper-far-edge: #e8c8cc;
