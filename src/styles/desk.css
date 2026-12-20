@@ -210,6 +210,8 @@ html[data-tod="night"] .ink-land .l-study .w-lamp { display: inline; }
   aspect-ratio: 34 / 21;
   transform-origin: 100% 100%;
   overflow: visible; /* the bamboo may bend a little past the edges of its box */
+  color: rgb(var(--ink-rgb)); /* its ink, the hills' (Landscape.astro draws it in currentColor) */
+  --study-paper: var(--silk-rgb); /* the roof's thatch is laid over the silk, hiding the bamboo behind it */
 }
 .ink-land .l-study .w-lamp { display: none; }
 .ink-land.is-near .l-study { transform: translateX(-70%) scale(1.6); opacity: 0; }
