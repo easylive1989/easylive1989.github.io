@@ -453,3 +453,146 @@ export function paintLayer(ctx, layer, { ink: color = [38, 34, 30], tone = 1, pa
   boat(ctx, 980, 470, 0.9, color, A(0.75), r);
   foot(ctx, 470, 520);
 }
+
+/**
+ * 小書齋, in the same brush as the hills (drawn in the study's own box, 340 x 210; Landscape.astro records it as SVG):
+ * a bank of rock at the water's edge under the grove, cut with texture strokes and moss dots; on it the study, its posts and
+ * back wall in line, a round window, the scholar at his book, under a thatched roof laid in short strokes down its slope;
+ * the landing running out from the bank, a skiff tied by it, and a few strokes of water.
+ * Returns the bank's outline, for the wash under its strokes.
+ */
+export function paintStudy(ctx, color = [38, 34, 30]) {
+  const r = rng(61);
+  // the bank: low rocks from under the grove to past the study
+  const bank = mountain(71, 18, 250, 150, [[70, 22, 46, 2.6], [150, 26, 60, 3.2], [222, 12, 30, 2.4]], 5);
+  // a pale wash over the rock, then its strokes
+  ctx.fillStyle = `rgba(${color.join(',')},0.14)`;
+  ctx.beginPath();
+  ctx.moveTo(bank.pts[0][0], bank.base);
+  for (const p of bank.pts) ctx.lineTo(p[0], Math.min(p[1], bank.base));
+  ctx.lineTo(bank.x1, bank.base);
+  ctx.closePath();
+  ctx.fill();
+  texture(ctx, bank, color, 0.8, 190, 20, r, 1.2);
+  ridgeLine(ctx, bank, color, 0.9, 2.4, r);
+  moss(ctx, bank, color, 0.9, 18, r);
+  const stone = mountain(73, 236, 290, 156, [[256, 10, 16, 2.4], [276, 6, 12, 2]], 3);
+  texture(ctx, stone, color, 0.5, 30, 9, r, 1);
+  ridgeLine(ctx, stone, color, 0.7, 1.8, r);
+  // the study: posts, the sill, the back wall's edge, a round window, the scholar
+  const line = (pts, w, a) => stroke(ctx, pts, w, color, a, r, 0.3);
+  line([[129, 97], [128.6, 112], [129.2, 127]], 2.4, 0.85);
+  line([[191, 97], [191.4, 112], [190.8, 127]], 2.4, 0.85);
+  line([[122, 127], [160, 128], [198, 126.5]], 2.2, 0.8);
+  line([[134, 100], [134.4, 126]], 1, 0.35);
+  ctx.strokeStyle = `rgba(${color.join(',')},0.6)`;
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.ellipse(145, 110, 7, 7, 0, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.fillStyle = `rgba(${color.join(',')},0.85)`;
+  ctx.beginPath();
+  ctx.ellipse(172, 106.5, 2.6, 2.9, 0, 0, Math.PI * 2);
+  ctx.fill();
+  line([[167, 121], [168.5, 113], [172, 110.5], [175.5, 113], [178, 121]], 4.6, 0.6);
+  line([[160, 117.5], [168, 117.5]], 1.2, 0.7); // the book on its desk
+  // the thatched roof: its eaves turned up at the ends, the thatch in short strokes down the slope, a heavy ridge
+  const eave = (x) => 99 - 3 * Math.exp(-(((x - 110) / 5) ** 2)) - 3 * Math.exp(-(((x - 212) / 5) ** 2));
+  const ridge = [[126, 90], [140, 78], [150, 75], [172, 75], [182, 78], [196, 90]];
+  const roofTop = (x) => {
+    if (x <= 126) return 99 - ((x - 110) / 16) * 9;
+    if (x >= 196) return 90 + ((x - 196) / 16) * 9;
+    for (let i = 0; i < ridge.length - 1; i++) {
+      const [x0, y0] = ridge[i];
+      const [x1, y1] = ridge[i + 1];
+      if (x >= x0 && x <= x1) return y0 + ((x - x0) / (x1 - x0)) * (y1 - y0);
+    }
+    return 76;
+  };
+  ctx.layer?.();
+  ctx.fillStyle = 'rgba(var(--study-paper),1)';
+  ctx.beginPath();
+  ctx.moveTo(110, eave(110));
+  for (let x = 110; x <= 212; x += 2) ctx.lineTo(x, roofTop(x));
+  for (let x = 212; x >= 110; x -= 2) ctx.lineTo(x, eave(x) + 1);
+  ctx.closePath();
+  ctx.fill();
+  ctx.layer?.();
+  for (let i = 0; i < 70; i++) {
+    const x = 114 + r() * 94;
+    const y0 = roofTop(x) + 1 + r() * 3;
+    const y1 = eave(x) - r() * 3;
+    if (y1 - y0 < 4) continue;
+    const lean = (x - 161) * 0.06;
+    stroke(ctx, [[x, y0], [x + lean * 0.5, (y0 + y1) / 2], [x + lean, y1]], 0.9 + r() * 0.7, color, 0.25 + r() * 0.35, r, 0);
+  }
+  line([[108, eave(110) - 3], [116, 97], [126, 90], [140, 78], [150, 75], [172, 75], [182, 78], [196, 90], [205, 97], [214, eave(212) - 3]], 2.8, 0.9);
+  line([[146, 76], [161, 74.5], [176, 76]], 3.2, 0.9);
+  line([[110, eave(110)], [140, 100.5], [180, 100.5], [212, eave(212)]], 2.4, 0.85);
+  // the landing, out over the water on its posts, and the skiff tied by it
+  line([[198, 161], [240, 160.5], [282, 161.5]], 2.4, 0.7);
+  for (const x of [214, 238, 262, 280]) line([[x, 161], [x + 0.5, 170 + r() * 3]], 1.6, 0.6);
+  stroke(ctx, [[262, 176], [272, 180.5], [290, 180.5], [310, 174.5]], 3.6, color, 0.7, r, 0.3);
+  stroke(ctx, [[268, 174], [302, 173.5]], 1.3, color, 0.45, r, 0.2);
+  // the water
+  for (const [x, y, l] of [[30, 184, 70], [130, 190, 56], [210, 186, 80], [80, 199, 60], [180, 203, 70], [300, 190, 30]]) {
+    stroke(ctx, [[x, y], [x + l / 2, y + (r() - 0.5)], [x + l, y]], 1.1, color, 0.18, r, 0);
+  }
+  return bank;
+}
+
+/**
+ * A stand-in for a canvas 2D context that writes what is drawn on it as SVG paths: fills and strokes of the same colour and
+ * opacity are joined into one path each. Ink is drawn in currentColor, so the SVG takes its colour from CSS.
+ */
+export function svgRecorder() {
+  const groups = new Map();
+  let d = '';
+  let layer = 0;
+  const f = (n) => +n.toFixed(1);
+  const add = (kind, style, width) => {
+    if (!d) return;
+    const m = /rgba\((var\([^)]*\)|[\d.,\s]+?),\s*([\d.]+)\)/.exec(style) || [];
+    const isInk = m[1] && !m[1].startsWith('var');
+    const colour = isInk ? 'currentColor' : m[1] ? `rgb(${m[1]})` : style;
+    const alpha = Math.round((m[2] ? +m[2] : 1) * 20) / 20;
+    if (alpha <= 0) return;
+    const key = `${layer}|${kind}|${colour}|${alpha}|${width ?? ''}`;
+    groups.set(key, (groups.get(key) || '') + d);
+  };
+  const ctx = {
+    fillStyle: '#000',
+    strokeStyle: '#000',
+    lineWidth: 1,
+    lineJoin: 'miter',
+    lineCap: 'butt',
+    /** what is drawn after this lies over what came before (within a layer, paths of one style are joined) */
+    layer() { layer++; },
+    save() {},
+    restore() {},
+    beginPath() { d = ''; },
+    moveTo(x, y) { d += `M${f(x)} ${f(y)}`; },
+    lineTo(x, y) { d += `L${f(x)} ${f(y)}`; },
+    closePath() { d += 'Z'; },
+    ellipse(x, y, rx, ry, rot, a0, a1) {
+      const c = Math.cos(rot);
+      const s = Math.sin(rot);
+      const p = (a) => [x + rx * Math.cos(a) * c - ry * Math.sin(a) * s, y + rx * Math.cos(a) * s + ry * Math.sin(a) * c];
+      const [ax, ay] = p(0);
+      const [bx, by] = p(Math.PI);
+      const deg = f((rot * 180) / Math.PI);
+      d += `M${f(ax)} ${f(ay)}A${f(rx)} ${f(ry)} ${deg} 1 1 ${f(bx)} ${f(by)}A${f(rx)} ${f(ry)} ${deg} 1 1 ${f(ax)} ${f(ay)}Z`;
+      void a0, a1;
+    },
+    fill() { add('fill', ctx.fillStyle); },
+    stroke() { add('stroke', ctx.strokeStyle, f(ctx.lineWidth)); },
+  };
+  const paths = () =>
+    [...groups].map(([key, path]) => {
+      const [, kind, colour, alpha, width] = key.split('|');
+      return kind === 'fill'
+        ? { d: path, fill: colour, 'fill-opacity': alpha }
+        : { d: path, fill: 'none', stroke: colour, 'stroke-opacity': alpha, 'stroke-width': width, 'stroke-linejoin': 'round' };
+    });
+  return { ctx, paths };
+}

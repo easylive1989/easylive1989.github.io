@@ -63,7 +63,7 @@ export const GROVES = {
     tall: [86, 112, 128, 140, 120, 132, 98],
     width: 2.6,
     sprays: 3,
-    opacity: 0.42,
+    opacity: 0.72,
   }),
   back: grove({
     seed: 19,
@@ -74,7 +74,7 @@ export const GROVES = {
     tall: [108, 124, 116, 86, 94, 82, 70],
     width: 1.9,
     sprays: 2,
-    opacity: 0.24,
+    opacity: 0.4,
   }),
 };
 
