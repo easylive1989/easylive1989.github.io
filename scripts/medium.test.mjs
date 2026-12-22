@@ -62,3 +62,7 @@ test('what the list already has is not new', () => {
   const state = { articles: { a1: { skipped: 'before-sync' }, a3: { mediumUrl: 'https://medium.com/p/1' } } };
   assert.deepEqual(unpublished(posts, state).map((p) => p.id), ['a2']);
 });
+
+test('bold that ends in Chinese punctuation is bold on Medium too', async () => {
+  assert.equal(await html('**拼字錯誤：**當變數'), '<p><strong>拼字錯誤：</strong>當變數</p>\n');
+});
