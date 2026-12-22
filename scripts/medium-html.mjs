@@ -5,6 +5,7 @@
 // - a video is a link back to the article on the blog
 // - colors are dropped, raw HTML is shown as text
 import { Marked } from 'marked';
+import { cjkStrong } from '../src/lib/think-markdown.mjs';
 
 const COLORS = 'red|blue|green|orange|purple';
 const escape = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -42,6 +43,7 @@ export async function thinkMarkdownToMediumHtml(markdown, hooks) {
         renderer(t) { return this.parser.parseInline(t.tokens); },
       },
     ],
+    tokenizer: { emStrong: cjkStrong },
     renderer: {
       // the title is the page's <h1>; Medium has two sizes of heading under it
       heading({ tokens, depth }) {

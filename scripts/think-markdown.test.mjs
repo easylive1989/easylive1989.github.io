@@ -149,3 +149,17 @@ test('markers do not count in the reading time', async () => {
   assert.equal(marked.chars, bare.chars);
   assert.equal(marked.words, bare.words);
 });
+
+test('bold that ends in Chinese punctuation, right before more words, is still bold', async () => {
+  const cases = [
+    ['**拼字錯誤：**當變數名稱', '<p><strong>拼字錯誤：</strong>當變數名稱</p>'],
+    ['無法取得**總筆記數量。**雖然', '<p>無法取得<strong>總筆記數量。</strong>雖然</p>'],
+    ['稱為 **Legacy Code，**今天', '<p>稱為 <strong>Legacy Code，</strong>今天</p>'],
+    ['**[連結](https://a.dev)，**後', '<p><strong><a href="https://a.dev" target="_blank" rel="noopener noreferrer">連結</a>，</strong>後</p>'],
+  ];
+  for (const [md, html] of cases) assert.equal((await render(md)).html.trim(), html);
+  // code keeps its stars, and stars that are not a pair stay stars
+  assert.equal((await render('**粗** 與 `**x**`')).html.trim(), '<p><strong>粗</strong> 與 <code>**x**</code></p>');
+  assert.equal((await render('x ** y ** z')).html.trim(), '<p>x ** y ** z</p>');
+  assert.equal((await render('一**二\n\n三**四')).html.trim(), '<p>一**二</p>\n<p>三**四</p>');
+});

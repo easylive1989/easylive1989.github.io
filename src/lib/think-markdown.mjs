@@ -8,6 +8,8 @@ const COLORS = 'red|orange|yellow|green|teal|blue|indigo|purple|pink|brown|gray'
 // a quote's color, from GitHub's alert marker alone on its first line (Think Space's shared/src/quote-color.ts)
 const QUOTE_MARKS = { NOTE: 'blue', TIP: 'green', IMPORTANT: 'purple', WARNING: 'yellow', CAUTION: 'red' };
 const QUOTE_MARK = new RegExp(`^[ \\t]*\\[!(${Object.keys(QUOTE_MARKS).join('|')})\\][ \\t]*$`, 'i');
+// Chinese, Japanese and their full-width punctuation
+const CJK = /[\u3000-\u303f\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff\uff00-\uffef]/;
 const escape = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 /** a heading's anchor, as the Notion headings had */
@@ -64,6 +66,21 @@ export function leadImage(body) {
   return m && (/^\/api\/files\/[A-Za-z0-9_-]+\/display$/.test(m[1]) || /^https?:\/\//.test(m[1])) ? m[1] : null;
 }
 
+/**
+ * CommonMark won't close a `**` that ends in punctuation and runs straight into a letter, as `**拼字錯誤：**當變數` and
+ * `**Legacy Code，**今天` do, so the stars showed on the page. Chinese puts no space there: where the words inside a
+ * `**` pair start or end in CJK, or CJK follows it, it closes at the next `**` in the paragraph. Anything else is left
+ * to marked. A tokenizer for Marked's `tokenizer.emStrong`.
+ */
+export function cjkStrong(src, maskedSrc) {
+  // maskedSrc is the whole run of text, its code and links masked; src is what is left of it
+  const m = /^\*\*(?![\s*])((?:(?!\n\s*\n)[\s\S])*?[^\s\\*])\*\*(?!\*)/.exec(maskedSrc.slice(maskedSrc.length - src.length));
+  if (!m) return false;
+  const inner = src.slice(2, m[0].length - 2);
+  if (!CJK.test(inner[0] + inner.at(-1) + (src[m[0].length] ?? ''))) return false;
+  return { type: 'strong', raw: src.slice(0, m[0].length), text: inner, tokens: this.lexer.inlineTokens(inner) };
+}
+
 export async function renderThinkMarkdown(markdown, hooks) {
   const toc = [];
   let firstMedia = null;
@@ -94,6 +111,7 @@ export async function renderThinkMarkdown(markdown, hooks) {
         renderer(t) { return `<span class="text-${t.color}">${this.parser.parseInline(t.tokens)}</span>`; },
       },
     ],
+    tokenizer: { emStrong: cjkStrong },
     async walkTokens(t) {
       if (t.type === 'blockquote') {
         // reshaped before anything is awaited, so that what is walked next is what is drawn
