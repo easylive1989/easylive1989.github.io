@@ -38,12 +38,6 @@ const description = `保羅的學習筆記：Flutter、自動化測試與軟體�
   .home-side { position: sticky; top: calc(var(--head-h) + 24px); }
   .home :global(.home-chip) { display: none; }
 
-  /* the list is narrower beside the card: the year goes over its rows instead of beside them */
-  @media (min-width: 861px) {
-    .home :global(.archive-sheet .year-block) { grid-template-columns: minmax(0, 1fr); gap: 6px; }
-    .home :global(.archive-sheet .yr-n) { font-size: 32px; }
-    .home :global(.archive-sheet .archive-row) { grid-template-columns: 52px 104px minmax(0, 1fr) 110px; }
-  }
 
   @media (max-width: 860px) {
     .home { grid-template-columns: minmax(0, 1fr); }

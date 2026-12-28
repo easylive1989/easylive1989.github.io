@@ -24,6 +24,11 @@ function fmtMonthDay(iso: string): string {
   return `${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
 }
 
+/** A year written the old way, one character for each digit: 2026 → 二〇二六 */
+function hanYear(year: number): string {
+  return String(year).replace(/\d/g, (d) => '〇一二三四五六七八九'[Number(d)]);
+}
+
 /** An article without a 首圖 gets a quiet ink wash in its place, its blots set by its title so no two rows look quite the same. */
 function washOf(title: string): string {
   let h = 0;
@@ -114,7 +119,7 @@ if (notes.length) chipData.unshift({ name: NOTE_CAT, count: notes.length, color:
     <div class="arc-lead"><slot name="lead" /></div>
   )}
 
-  <!-- Filter bar: the categories in one row that scrolls sideways, the search behind an icon at its end -->
+  <!-- Filter bar: the categories as square slips in one row that scrolls sideways, the search behind an icon at its end -->
   <section class="filter-bar" id="archive-bar" aria-label="篩選文章">
     {!isScoped && (
       <div class="chips" id="archive-chips" role="group" aria-label="依分類篩選">
@@ -147,7 +152,8 @@ if (notes.length) chipData.unshift({ name: NOTE_CAT, count: notes.length, color:
     {yearGroups.map((g) => (
       <div class="year-block" data-year={g.year}>
         <div class="year-side">
-          <div class="yr-n num">{g.year}</div>
+          <!-- written top to bottom in Chinese numerals, with a small red seal 年 under it -->
+          <div class="yr-n" title={String(g.year)}>{hanYear(g.year)}<span class="yr-seal">年</span></div>
         </div>
         <div class="rows">
           {g.items.map((r) => {
@@ -157,7 +163,7 @@ if (notes.length) chipData.unshift({ name: NOTE_CAT, count: notes.length, color:
                 <span class="row-date num">{fmtMonthDay(r.createdTime)}</span>
                 {r.cover ? (
                   <span class="row-cover" aria-hidden="true">
-                    <img src={r.cover.src} srcset={r.cover.srcset} sizes={r.cover.srcset && '104px'} width={r.cover.width} height={r.cover.height} alt="" loading="lazy" decoding="async" />
+                    <img src={r.cover.src} srcset={r.cover.srcset} sizes={r.cover.srcset && '72px'} width={r.cover.width} height={r.cover.height} alt="" loading="lazy" decoding="async" />
                   </span>
                 ) : (
                   <span class="row-cover is-wash" style={washOf(r.title)} aria-hidden="true"></span>
