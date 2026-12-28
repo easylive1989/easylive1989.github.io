@@ -1,5 +1,6 @@
-/* Archive and category pages, on the plaster wall: the heatmap under the landscape, the categories in one row that scrolls
-   sideways with the search behind an icon at its end, then the index, one block per year.
+/* Archive and category pages, on the plaster wall: the heatmap under the landscape, the categories as square slips in one row
+   that scrolls sideways with the search behind an icon at its end, then the index, one block per year: the year written top
+   to bottom in Chinese numerals down the left, each row's cover cut round like a moon gate.
    Everything is scoped under .archive-sheet; tokens come from desk.css (the ink study's palette). */
 
 .archive-sheet {
@@ -65,7 +66,7 @@
   gap: 10px;
   margin-top: 28px;
   padding-bottom: 16px;
-  border-bottom: 1px solid rgba(44, 43, 40, 0.2);
+  border-bottom: 1px solid rgba(44, 43, 40, 0.3);
 }
 .archive-sheet .chips {
   flex: 1 1 0;
@@ -104,19 +105,32 @@
   height: 40px;
   padding: 0 16px;
   font: inherit;
-  font-family: var(--font-ui);
-  font-size: 13px;
-  letter-spacing: 0.08em;
+  position: relative;
+  font-family: var(--font-display);
+  font-size: 15px;
+  letter-spacing: 0.1em;
   color: var(--ink);
-  background: rgba(250, 249, 246, 0.7);
-  border: 1px solid rgba(44, 43, 40, 0.22);
-  border-radius: 20px;
+  background: var(--plaster-hi);
+  border: 1px solid rgba(44, 43, 40, 0.28);
+  border-radius: 2px;
   cursor: pointer;
-  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+  transition: border-color 0.15s;
 }
-.archive-sheet .chip:hover { border-color: rgba(44, 43, 40, 0.45); }
-.archive-sheet .chip.is-on { color: var(--plaster); background: var(--ink); border-color: var(--ink); }
-.archive-sheet .chip .ct { font-size: 12px; letter-spacing: 0; opacity: 0.6; font-variant-numeric: tabular-nums; }
+.archive-sheet .chip:hover { border-color: rgba(44, 43, 40, 0.55); }
+/* the slip picked: an ink edge, and two red 拐子 brackets at opposite corners, like the profile card's frame */
+.archive-sheet .chip.is-on { font-weight: 600; color: var(--ink); background: var(--plaster-hi); border-color: var(--ink); }
+.archive-sheet .chip.is-on::before,
+.archive-sheet .chip.is-on::after {
+  content: '';
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border: 1.5px solid var(--sun);
+}
+.archive-sheet .chip.is-on::before { left: 3px; top: 3px; border-right: 0; border-bottom: 0; }
+.archive-sheet .chip.is-on::after { right: 3px; bottom: 3px; border-left: 0; border-top: 0; }
+.archive-sheet .chip .ct { font-family: var(--font-ui); font-size: 12px; font-weight: 400; letter-spacing: 0; opacity: 0.6; font-variant-numeric: tabular-nums; }
+.archive-sheet .chip .dot { border-radius: 1px; transform: rotate(45deg); }
 .archive-sheet .chip .dot,
 .archive-sheet .row-cat .dot {
   flex: none;
@@ -136,9 +150,9 @@
   height: 40px;
   padding: 0;
   color: var(--stone);
-  background: rgba(250, 249, 246, 0.7);
-  border: 1px solid rgba(44, 43, 40, 0.22);
-  border-radius: 50%;
+  background: var(--plaster-hi);
+  border: 1px solid rgba(44, 43, 40, 0.28);
+  border-radius: 2px;
   cursor: pointer;
 }
 .archive-sheet .find:hover { color: var(--plaster); background: var(--ink); }
@@ -156,7 +170,7 @@
   color: var(--muted);
   background: var(--plaster-hi);
   border: 1px solid rgba(44, 43, 40, 0.35);
-  border-radius: 22px;
+  border-radius: 2px;
 }
 .archive-sheet .search svg { flex: none; }
 .archive-sheet .search input {
@@ -186,33 +200,66 @@
 }
 .archive-sheet .search-x:hover { color: var(--ink); background: rgba(44, 43, 40, 0.06); }
 
-/* — the index: one block per year — */
+/* — the index: one block per year. The year runs top to bottom between two rules down the left, sealed 年 at its foot,
+     and stays on the screen while its rows scroll by — */
 .archive-sheet .year-block {
   display: grid;
-  grid-template-columns: 150px minmax(0, 1fr);
-  gap: 24px;
-  padding: 18px 0 8px;
-  border-bottom: 1px solid rgba(44, 43, 40, 0.16);
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 20px;
+  padding: 28px 0 12px;
 }
 .archive-sheet .year-block[hidden] { display: none; }
-.archive-sheet .year-side { display: flex; flex-direction: column; gap: 8px; padding-top: 6px; }
-.archive-sheet .yr-n { font-size: 44px; font-weight: 300; line-height: 1; letter-spacing: 0.04em; }
+.archive-sheet .year-side {
+  position: sticky;
+  top: calc(var(--head-h, 72px) + 16px);
+  align-self: start;
+  display: flex;
+  justify-content: center;
+}
+.archive-sheet .yr-n {
+  writing-mode: vertical-rl;
+  padding: 14px 10px;
+  font-family: var(--font-display);
+  font-size: 26px;
+  line-height: 1;
+  letter-spacing: 0.18em;
+  border-left: 1px solid rgba(44, 43, 40, 0.4);
+  border-right: 1px solid rgba(44, 43, 40, 0.4);
+}
+.archive-sheet .yr-seal {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 4px 3px;
+  writing-mode: horizontal-tb;
+  font-size: 14px;
+  letter-spacing: 0;
+  color: #f6efe6;
+  background: var(--sun);
+  border-radius: 2px;
+  opacity: 0.9;
+}
 
-.archive-sheet .rows { min-width: 0; }
+.archive-sheet .rows { min-width: 0; padding-left: 20px; border-left: 1px solid rgba(44, 43, 40, 0.12); }
 .archive-sheet .archive-row {
   display: grid;
-  grid-template-columns: 52px 104px minmax(0, 1fr) 170px;
-  column-gap: 16px;
+  grid-template-columns: 72px minmax(0, 1fr) auto;
+  grid-template-areas:
+    "cover title cat"
+    "cover date cat";
+  column-gap: 18px;
+  row-gap: 2px;
   align-items: center;
-  padding: 12px 0;
-  border-bottom: 1px solid rgba(44, 43, 40, 0.08);
+  padding: 14px 0;
+  border-bottom: 1px dotted rgba(44, 43, 40, 0.25);
   color: var(--ink);
   text-decoration: none;
 }
 .archive-sheet .archive-row:last-child { border-bottom: 0; }
 .archive-sheet .archive-row[hidden] { display: none; }
-.archive-sheet .row-date { font-family: var(--font-ui); font-size: 12px; letter-spacing: 0.04em; color: var(--muted); font-variant-numeric: tabular-nums; }
+.archive-sheet .row-date { grid-area: date; align-self: start; font-family: var(--font-display); font-size: 13px; letter-spacing: 0.04em; color: var(--muted); font-variant-numeric: tabular-nums; }
 .archive-sheet .row-title {
+  grid-area: title;
+  align-self: end;
   font-size: 18px;
   font-weight: 600;
   line-height: 1.45;
@@ -220,13 +267,15 @@
   transition: color 0.15s;
 }
 .archive-sheet .row-cat {
+  grid-area: cat;
   display: flex;
   align-items: center;
   justify-content: flex-end; /* the row's last column: it ends where the row ends */
   gap: 8px;
   min-width: 0;
-  font-family: var(--font-ui);
-  font-size: 12px;
+  max-width: 150px;
+  font-family: var(--font-display);
+  font-size: 13px;
   letter-spacing: 0.06em;
   color: var(--stone);
 }
@@ -237,13 +286,16 @@
 .archive-sheet div.archive-row .row-title { font-weight: 400; color: var(--muted); }
 .archive-sheet .archive-row:focus-visible { outline-offset: -2px; }
 
-/* — the cover: the picture the article opens with, before its title. In the list it is an ink wash of itself and takes its
-     colour back when the row is pointed at; an article that opens with words gets a quiet wash of ink and a small red seal — */
+/* — the cover: the picture the article opens with, seen through a round moon-gate window with a ring of wall and a fine
+     ink edge around it. In the list it is an ink wash of itself and takes its colour back when the row is pointed at; an
+     article that opens with words gets a quiet wash of ink and a small red seal — */
 .archive-sheet .row-cover {
-  width: 104px;
-  height: 68px;
+  grid-area: cover;
+  width: 72px;
+  height: 72px;
   overflow: hidden;
-  box-shadow: 0 0 0 1px rgba(44, 43, 40, 0.12);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px var(--plaster), 0 0 0 5px rgba(44, 43, 40, 0.45);
 }
 .archive-sheet .row-cover img {
   display: block;
@@ -260,51 +312,48 @@
   background:
     radial-gradient(ellipse 70% 55% at var(--wx, 30%) var(--wy, 70%), rgba(44, 43, 40, 0.10), transparent 70%),
     radial-gradient(ellipse 50% 40% at var(--wx2, 75%) var(--wy2, 35%), rgba(44, 43, 40, 0.06), transparent 70%),
-    rgba(250, 249, 246, 0.6);
+    var(--plaster-hi);
 }
 .archive-sheet .row-cover.is-wash::after {
   content: '';
   display: block;
   width: 6px;
   height: 6px;
-  margin: 10px 0 0 calc(100% - 16px);
+  margin: 15px 0 0 50px;
   background: var(--sun);
   border-radius: 1px;
   opacity: 0.55;
 }
 
 /* a category page: every row has the same category, so give the title the room */
-.archive-sheet.is-scoped .archive-row { grid-template-columns: 52px 104px minmax(0, 1fr); }
+.archive-sheet.is-scoped .archive-row { grid-template-columns: 72px minmax(0, 1fr); grid-template-areas: "cover title" "cover date"; }
 .archive-sheet.is-scoped .row-cat { display: none; }
 
 .archive-sheet .archive-empty { padding: 56px 0 44px; text-align: center; color: var(--muted); }
 .archive-sheet .archive-empty[hidden] { display: none; }
 .archive-sheet .archive-empty p { margin: 0 0 16px; font-size: 16px; letter-spacing: 0.06em; }
 
-/* — narrow screens — */
+/* — narrow screens: a slimmer year, a smaller window, the date and category over the title — */
 @media (max-width: 760px) {
-  .archive-sheet .year-block { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-  .archive-sheet .year-side { flex-direction: row; align-items: baseline; gap: 12px; padding-top: 0; }
-  .archive-sheet .yr-n { font-size: 30px; }
-
-  /* the cover moves to the row's right, beside the date and title */
+  .archive-sheet .year-block { grid-template-columns: 40px minmax(0, 1fr); gap: 10px; }
+  .archive-sheet .yr-n { padding: 10px 6px; font-size: 20px; }
+  .archive-sheet .yr-seal { font-size: 12px; }
+  .archive-sheet .rows { padding-left: 12px; }
   .archive-sheet .archive-row,
   .archive-sheet.is-scoped .archive-row {
-    grid-template-columns: auto auto minmax(0, 1fr) 72px;
+    grid-template-columns: 56px auto minmax(0, 1fr);
     grid-template-areas:
-      "date cat . cover"
-      "title title title cover";
-    align-items: start;
-    column-gap: 12px;
-    row-gap: 4px;
+      "cover date cat"
+      "cover title title";
+    column-gap: 14px;
   }
-  .archive-sheet .row-cover { grid-area: cover; width: 72px; height: 48px; align-self: center; }
+  .archive-sheet .row-cover { width: 56px; height: 56px; }
   .archive-sheet .row-cover img { filter: grayscale(0.6) sepia(0.1); }
-  .archive-sheet .row-cover.is-wash::after { margin: 7px 0 0 calc(100% - 12px); width: 5px; height: 5px; }
-  .archive-sheet .row-date { grid-area: date; }
-  .archive-sheet .row-cat { grid-area: cat; justify-content: flex-start; }
+  .archive-sheet .row-cover.is-wash::after { margin: 11px 0 0 38px; width: 5px; height: 5px; }
+  .archive-sheet .row-date { align-self: end; }
+  .archive-sheet .row-title { align-self: start; font-size: 16px; }
+  .archive-sheet .row-cat { align-self: end; justify-content: flex-start; font-size: 12px; }
   .archive-sheet.is-scoped .row-cat { display: none; }
-  .archive-sheet .row-title { grid-area: title; font-size: 16px; }
 }
 
 /* a phone: the chips run to the screen's left edge; an open search takes a line of its own */
