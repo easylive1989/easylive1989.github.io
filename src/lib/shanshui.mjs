@@ -2,7 +2,7 @@
  * 山水 painted stroke by stroke, the way an ink painting is built up: pale washes for the far peaks, then the main massif
  * with its craggy ridges, hemp-fibre texture strokes (披麻皴) running down the slopes, darker ink where the rock turns away
  * from the light, moss dots (苔點) along the ridges and little pines on top, mist left as bare silk between the tiers, and
- * in front a dark rock with an old tree leaning out over the water and a few boats.
+ * in front a dark rock with an old tree leaning out over the water and a boat.
  *
  * Everything is drawn in the landscape's viewBox (1440 x 520) with a seeded random, so every visit paints the same picture.
  * paintLayer(ctx, layer, opts) draws one of the three sheets (far, mid, near) into a 2D canvas context whose transform
@@ -416,8 +416,6 @@ export function paintLayer(ctx, layer, { ink: color = [38, 34, 30], tone = 1, pa
     const left = mountain(5, -80, 660, 420, [[120, 60, 160], [370, 85, 170], [580, 40, 110]], 10);
     wash(ctx, left, color, A(0.1), 80);
     ridgeLine(ctx, left, color, A(0.1), 1.2, r);
-    // the far shore and the boats on the open water
-    for (const [x, y, s] of [[330, 394, 0.7], [430, 386, 0.55], [530, 400, 0.8], [620, 382, 0.5], [250, 404, 0.9]]) boat(ctx, x, y, s, color, A(0.45), r);
     mist(ctx, [[600, 1500, 320, 30, 0.6]]);
     foot(ctx, 330, 440);
     return;
