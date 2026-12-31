@@ -22,7 +22,7 @@ const href = `${BASE}about/`;
 const avatar = `${BASE}${config.author.avatar}`;
 const prizes = IRONMAN.filter(([, , , , prize]) => prize).length;
 const COUNT = ['', '一', '兩', '三', '四', '五', '六', '七', '八', '九'];
-const facts = [`著有《${MY_BOOK.title}》`, ...(prizes ? [`iThome 鐵人賽佳作${COUNT[prizes] ?? prizes}次`] : [])];
+const facts = [`著有《${MY_BOOK.title}》`, ...(prizes ? [`${COUNT[prizes] ?? prizes}屆 iThome 鐵人賽佳作`] : [])];
 ---
 
 {variant === 'chip' ? (
