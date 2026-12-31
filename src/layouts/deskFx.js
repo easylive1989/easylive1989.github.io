@@ -20,10 +20,35 @@ const VEIL_MS = 150; // the veil part way up before the layers start to move (th
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const page = () => document.querySelector('.desk-page');
-const go = (href, arrive) => {
-  try { sessionStorage.setItem('desk-arrive', arrive); } catch {}
+const go = (href, arrive, land) => {
+  try {
+    sessionStorage.setItem('desk-arrive', arrive);
+    if (land) sessionStorage.setItem(DRIFT, JSON.stringify({ at: Date.now(), times: driftOf(land) }));
+  } catch {}
   location.href = href;
 };
+
+// The clouds, fog, rain and stars drift on CSS animations, which start over on every page and in the transition's copy
+// of the landscape: so the copy picks them up where the page had them, and the next page where the copy left them,
+// instead of the clouds jumping back. Elements are matched by their order in the landscape, leaving out the canvases
+// (inkPainting.js puts those in), which the two pages share.
+const DRIFT = 'desk-drift';
+const drifting = (land) => [...land.querySelectorAll('*')].filter((el) => el.tagName !== 'CANVAS');
+/** Each element's running animations' current times, by its place in the landscape. */
+function driftOf(land) {
+  return drifting(land).map((el) => el.getAnimations().filter((a) => a.animationName).map((a) => [a.animationName, a.currentTime]));
+}
+/** Set the landscape's animations to the given times, `late` ms on. */
+function setDrift(land, times, late = 0) {
+  drifting(land).forEach((el, i) => {
+    const want = times[i];
+    if (!want?.length) return;
+    el.getAnimations().forEach((a) => {
+      const t = want.find(([name]) => name === a.animationName)?.[1];
+      if (typeof t === 'number') a.currentTime = t + late;
+    });
+  });
+}
 const plainClick = (e) => e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey;
 let busy = false;
 
@@ -56,11 +81,13 @@ async function zoomTo(href, near) {
   }
   document.body.append(fx);
   fx.getBoundingClientRect();
+  const copy = fx.querySelector('.ink-land');
+  if (land && copy) setDrift(copy, driftOf(land));
   fx.classList.add('is-on');
   await wait(VEIL_MS);
-  fx.querySelector('.ink-land')?.classList.toggle('is-near', near);
+  copy?.classList.toggle('is-near', near);
   await wait(ZOOM_MS + 50);
-  go(href, 'zoom');
+  go(href, 'zoom', copy);
 }
 
 /** Back here from the back/forward cache with the veil still up: glide the layers back and lift it. */
@@ -109,6 +136,12 @@ document.addEventListener('click', (e) => {
 // background), dropping the note shows the page as it is anyway.
 const arrive = document.documentElement.getAttribute('data-arrive');
 if (arrive === 'zoom') setTimeout(() => document.documentElement.removeAttribute('data-arrive'), 1600);
+try {
+  const drift = JSON.parse(sessionStorage.getItem(DRIFT) || 'null');
+  sessionStorage.removeItem(DRIFT);
+  const land = page()?.querySelector('.ink-land');
+  if (arrive === 'zoom' && drift && land) setDrift(land, drift.times, Date.now() - drift.at);
+} catch {}
 
 // Back from the about page out of the back/forward cache: whatever was mid-air finishes in reverse.
 addEventListener('pageshow', (e) => {

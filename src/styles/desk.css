@@ -452,6 +452,8 @@ html[data-weather="night"] .ink-land .l-study .w-lamp { display: inline; }
 .zoom-fx { position: fixed; inset: 0; z-index: 100; pointer-events: none; background: var(--plaster); opacity: 0; transition: opacity 0.35s ease; }
 .zoom-fx.is-on { opacity: 1; }
 .zoom-fx .ink-land svg { transition: transform 1.3s cubic-bezier(0.5, 0, 0.4, 1); }
+/* the far hills' canvas (inkPainting.js) glides with the rest instead of jumping to its new size */
+.zoom-fx .ink-land canvas.l-far { transition: transform 1.3s cubic-bezier(0.5, 0, 0.4, 1); }
 html[data-arrive="zoom"] .desk-page > :not(.ink-land, .blog-head) { animation: desk-fade-in 0.4s ease-out both; }
 @keyframes desk-fade-in { from { opacity: 0; } to { opacity: 1; } }
 
@@ -489,7 +491,9 @@ html[data-arrive="zoom"] .desk-page > :not(.ink-land, .blog-head) { animation: d
 /* 山水畫 (layouts/inkPainting.js, lib/shanshui.mjs): the hills painted in ink on canvases, which take the place of the sheets'
    shapes. Without script the SVG sheets stay. On the first page of a visit the sheets come in far to near. */
 .ink-land canvas.ink-paint { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 80% 46%; transition: opacity 1.4s ease; }
-.ink-land.is-painted [data-ink] { visibility: hidden; }
+/* display: none, not visibility: hidden: a hidden sheet still has its paper filters worked out on every frame, which
+   dropped 推進山水 to about 20 frames a second as the layers were scaled */
+.ink-land.is-painted [data-ink] { display: none; }
 .ink-land.is-laying canvas.ink-paint { opacity: 0; transition: none; }
 .ink-land canvas.l-mid { transition-delay: 0.5s; }
 .ink-land canvas.l-near { transition-delay: 1s; }
