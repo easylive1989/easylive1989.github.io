@@ -1,10 +1,10 @@
 ---
 import DeskLayout from '../layouts/DeskLayout.astro';
 import { loadConfig } from '../lib/config';
-import { MY_BOOK, IRONMAN, TALKS, channels } from '../lib/profile';
+import { MY_BOOK, MADE, IRONMAN, TALKS, channels } from '../lib/profile';
 import { breadcrumbs, profilePage } from '../lib/structuredData';
 
-// Who Paul is: his portrait in the moon gate, then the book he wrote, his Ironman runs and his talks, and where to find him. The landscape behind is pushed in (Landscape.astro `near`): 推進山水 ends here.
+// Who Paul is: his portrait in the moon gate, then the book he wrote, what he made (Think Space, Lorescape), his Ironman runs and his talks, and where to find him. The landscape behind is pushed in (Landscape.astro `near`): 推進山水 ends here.
 const config = loadConfig();
 const BASE = import.meta.env.BASE_URL;
 const runs = [...IRONMAN].reverse(); // newest first
@@ -37,6 +37,24 @@ const away = (url: string) => (url.startsWith('mailto:') ? {} : { target: '_blan
           <a class="ab-buy" href={MY_BOOK.url} {...away(MY_BOOK.url)}>到天瓏書局購買 ↗</a>
         </div>
       </div>
+    </section>
+
+    <section class="ab-sec" aria-labelledby="ab-made">
+      <h2 id="ab-made"><i aria-hidden="true"></i>我做的產品</h2>
+      <ul class="ab-made">
+        {MADE.map((m) => (
+          <li>
+            <a class="ab-made-pic" href={m.url} {...away(m.url)} aria-label={m.alt}>
+              <img src={`${BASE}${m.shots[0]}`} alt="" loading="lazy" />
+            </a>
+            <div class="ab-made-body">
+              <h3><img src={`${BASE}${m.icon}`} alt="" width="28" height="28" loading="lazy" /><a href={m.url} {...away(m.url)}>{m.name} ↗</a></h3>
+              <p>{m.line}</p>
+              <p class="ab-made-links"><a href={m.url} {...away(m.url)}>官網</a><a href={m.github} {...away(m.github)}>GitHub</a></p>
+            </div>
+          </li>
+        ))}
+      </ul>
     </section>
 
     <section class="ab-sec" aria-labelledby="ab-ironman">
@@ -143,6 +161,21 @@ const away = (url: string) => (url.startsWith('mailto:') ? {} : { target: '_blan
   }
   .ab-buy:hover { color: var(--plaster); background: var(--sun); }
 
+  /* what he made: a big picture of each, then its name, one line, and where to read more */
+  .ab-made { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .ab-made li { display: flex; flex-direction: column; min-width: 0; }
+  .ab-made-pic { display: block; aspect-ratio: 40 / 21; overflow: hidden; border-radius: 12px; background: #e3e0d8; box-shadow: 0 0 0 1px rgba(44, 43, 40, 0.1), 0 10px 24px rgba(44, 43, 40, 0.14); }
+  .ab-made-pic img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+  .ab-made-pic:hover img, .ab-made-pic:focus-visible img { transform: scale(1.03); }
+  .ab-made-body { padding: 16px 2px 0; }
+  .ab-made h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; font-size: 18px; font-weight: 600; line-height: 1.4; }
+  .ab-made h3 img { flex: none; width: 28px; height: 28px; border-radius: 7px; box-shadow: 0 0 0 1px rgba(44, 43, 40, 0.12); }
+  .ab-made h3 a { text-decoration: none; }
+  .ab-made p { margin: 0; font-size: 14px; line-height: 1.7; color: var(--muted); }
+  .ab-made .ab-made-links { display: flex; gap: 14px; margin-top: 6px; font-size: 13px; letter-spacing: 0.06em; }
+  .ab-made-links a { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(44, 43, 40, 0.3); }
+  .ab-made-links a:hover { color: var(--sun); text-decoration-color: currentColor; }
+
   /* the Ironman runs and the talks */
   .ab-list { list-style: none; margin: 0; padding: 0; }
   .ab-list li {
@@ -193,6 +226,7 @@ const away = (url: string) => (url.startsWith('mailto:') ? {} : { target: '_blan
   @media (max-width: 760px) {
     .ab-sec { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 40px; }
     .ab-ch { grid-template-columns: minmax(0, 1fr); }
+    .ab-made { grid-template-columns: minmax(0, 1fr); }
   }
 
   @media (max-width: 600px) {

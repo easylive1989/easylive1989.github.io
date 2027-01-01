@@ -30,6 +30,33 @@ export const MY_BOOK = {
   },
 };
 
+/**
+ * What he made, for the about page: each with its icon, one line, and where to read more (its own page and GitHub).
+ * Think Space's words from its page thinkspace.page, Lorescape's from lorescape.app/zh; the icons are theirs, under public/.
+ */
+export const MADE: { name: string; line: string; icon: string; shots: string[]; alt: string; url: string; github: string }[] = [
+  {
+    name: 'Think Space',
+    line: '閱讀與思考的工作區：讀進來的東西，在白板上長成想法。',
+    icon: 'assets/think-space/icon.png',
+    /** its page's opening, 1400 × 735 */
+    shots: ['assets/think-space/hero.webp'],
+    alt: 'Think Space 的首頁：讀進來的東西，在白板上長成想法',
+    url: 'https://thinkspace.page/',
+    github: 'https://github.com/easylive1989/think-space',
+  },
+  {
+    name: 'Lorescape 讀景',
+    line: '旅遊紀錄 App：到一個地方，按一下、拍照，就記好了。',
+    icon: 'assets/lorescape/icon.png',
+    /** its page's share picture (og-zh.jpg), 1200 × 630; the forest path photo in it: Sanzzu, CC BY-SA 4.0, Wikimedia Commons */
+    shots: ['assets/lorescape/cover.webp'],
+    alt: 'Lorescape：下一次出門，從這裡開始記。旅遊紀錄 App',
+    url: 'https://lorescape.app/zh',
+    github: 'https://github.com/easylive1989/lorescape',
+  },
+];
+
 /** The iThome Ironman runs, oldest first: [year, result, series, url, took a prize]. */
 export const IRONMAN: [string, string, string, string, boolean][] = [
   ['2020', '鐵人練成', '在 Kata 中尋找 Clean Code', 'https://ithelp.ithome.com.tw/users/20129825/ironman/3440?page=1', false],
