@@ -31,59 +31,25 @@ export const MY_BOOK = {
 };
 
 /**
- * Think Space, the reading and thinking workspace he built (with Claude) to replace Readwise + Heptabase, where this
- * blog's posts are written too. Words from his post 「Think Space 開發紀錄」; `post` is that post on this blog.
+ * What he made, for the about page: each with its icon, one line, and where to read more (its own page and GitHub).
+ * Think Space's words from its page thinkspace.page, Lorescape's from lorescape.app/zh; the icons are theirs, under public/.
  */
-export const THINK_SPACE = {
-  name: 'Think Space',
-  motto: ['閱讀', '思考', '寫作'] as [string, string, string],
-  blurb: '在 Readwise、Heptabase、Obsidian 之間換來換去之後，請 Claude 幫我做的一站式工具：讀進來、整理好、再寫出去。這個部落格的文章也都是在這裡寫的。',
-  steps: [
-    ['讀', 'RSS 訂閱、網頁截取、Podcast 逐字稿'],
-    ['想', '白板、心智圖、系統循環圖，加上 AI 幫忙問答與搜尋'],
-    ['寫', '草擬部落格文章，用白板和同事分享'],
-  ] as [string, string][],
-  url: 'https://thinkspace.page/',
-  github: 'https://github.com/easylive1989/think-space',
-  note: '不用登入就能試玩；原始碼在 GitHub 公開，想要一份自己的，歡迎跟我索取邀請。',
-  /** Pictures of it, taken from its page thinkspace.page, under public/ */
-  shots: {
-    hero: 'assets/think-space/hero.webp',
-    read: 'assets/think-space/read.webp',
-    board: 'assets/think-space/board.webp',
-    ai: 'assets/think-space/ai.webp',
+export const MADE: { name: string; line: string; icon: string; url: string; github: string }[] = [
+  {
+    name: 'Think Space',
+    line: '閱讀與思考的工作區：讀進來的東西，在白板上長成想法。',
+    icon: 'assets/think-space/icon.png',
+    url: 'https://thinkspace.page/',
+    github: 'https://github.com/easylive1989/think-space',
   },
-  /** what the three pictures show, for the three-picture layout */
-  panels: [
-    ['read', '讀', '讀到好句子，點一下畫線留住'],
-    ['board', '想', '一個主題一塊白板，卡片到處都能引用'],
-    ['ai', '理', '讓 AI 讀你的白板，幫你分類整理'],
-  ] as ['read' | 'board' | 'ai', string, string][],
-  post: '4b3ce25e/b4f7e828-8416-46f5-ad36-551cbdb07908/',
-};
-
-/**
- * Lorescape 讀景, his travel journal app: record a place with one tap and a photo, sort it out at home, and listen to
- * an AI guide to the sight in front of you. Words from its own page, lorescape.app/zh (the lorescape repo's landing/).
- * The pictures are its screens from that page (the temple photo in them: Outlookxp, CC BY-SA 4.0, Wikimedia Commons).
- */
-export const LORESCAPE = {
-  name: 'Lorescape 讀景',
-  kind: '旅遊紀錄 App',
-  blurb: '下一次出門，從這裡開始記。到一個地方，按一下、拍照，就記好了；照片和心得，回家再慢慢整理，整趟旅程自動排成時間軸。',
-  steps: [
-    ['記', '到一個地方按一下「記下這裡」，地名自動填好'],
-    ['理', '回家再挑照片、寫心得，旅程排成時間軸'],
-    ['聽', '眼前景點的 AI 語音導覽，每天免費一個'],
-  ] as [string, string][],
-  url: 'https://lorescape.app/zh',
-  ios: 'https://apps.apple.com/tw/app/%E8%AE%80%E6%99%AF/id6751904060',
-  android: 'https://play.google.com/store/apps/details?id=com.paulchwu.instantexplore&hl=zh_TW',
-  github: 'https://github.com/easylive1989/lorescape',
-  note: '免費，不用先註冊。',
-  /** 390 × 844 each, under public/ */
-  screens: ['assets/lorescape/home.webp', 'assets/lorescape/story.webp', 'assets/lorescape/trip.webp'],
-};
+  {
+    name: 'Lorescape 讀景',
+    line: '旅遊紀錄 App：到一個地方，按一下、拍照，就記好了。',
+    icon: 'assets/lorescape/icon.png',
+    url: 'https://lorescape.app/zh',
+    github: 'https://github.com/easylive1989/lorescape',
+  },
+];
 
 /** The iThome Ironman runs, oldest first: [year, result, series, url, took a prize]. */
 export const IRONMAN: [string, string, string, string, boolean][] = [
