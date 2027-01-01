@@ -1,7 +1,7 @@
 ---
 import DeskLayout from '../layouts/DeskLayout.astro';
 import { loadConfig } from '../lib/config';
-import { MY_BOOK, THINK_SPACE, IRONMAN, TALKS, channels } from '../lib/profile';
+import { MY_BOOK, THINK_SPACE, LORESCAPE, IRONMAN, TALKS, channels } from '../lib/profile';
 import { breadcrumbs, profilePage } from '../lib/structuredData';
 
 // Who Paul is: his portrait in the moon gate, then the book he wrote, the tool he built (Think Space), his Ironman runs and his talks, and where to find him. The landscape behind is pushed in (Landscape.astro `near`): 推進山水 ends here.
@@ -11,6 +11,7 @@ const runs = [...IRONMAN].reverse(); // newest first
 const schema = [profilePage(config, `${BASE}about/`), breadcrumbs(config, [['所有文章', BASE], ['關於我', `${BASE}about/`]])];
 const away = (url: string) => (url.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener' });
 const TS = THINK_SPACE;
+const LO = LORESCAPE;
 ---
 
 <DeskLayout title="關於我" description={config.author.bio} schema={schema} width="reading" landscape="near">
@@ -40,64 +41,80 @@ const TS = THINK_SPACE;
       </div>
     </section>
 
-    {/* DEMO: three layouts for Think Space; ?v=a|b|c picks one */}
-    <section class="ab-sec ts-v" data-v="a" aria-labelledby="ab-tool-a">
-      <h2 id="ab-tool-a"><i aria-hidden="true"></i>我做的工具</h2>
-      <div class="ts-a">
-        <a class="ts-shot" href={TS.url} {...away(TS.url)}><img src={`${BASE}${TS.shots.hero}`} alt="Think Space 的首頁" width="1400" height="909" loading="lazy" /></a>
-        <h3>{TS.name}</h3>
-        <p class="ab-by">{TS.motto.join(' → ')}</p>
-        <p class="ab-blurb">{TS.blurb}</p>
-        <ul class="ab-steps">{TS.steps.map(([k, v]) => <li><b>{k}</b><span>{v}</span></li>)}</ul>
-        <div class="ab-acts">
-          <a class="ab-buy" href={TS.url} {...away(TS.url)}>試玩看看 ↗</a>
-          <a class="ab-more" href={`${BASE}${TS.post}`}>讀開發紀錄</a>
+    {/* DEMO: two layouts for the things he made; ?v=1|2 picks one */}
+    <section class="ab-sec mk-v" data-v="1" aria-labelledby="ab-made-1">
+      <h2 id="ab-made-1"><i aria-hidden="true"></i>我做的產品</h2>
+      <div class="mk-rows">
+        <div class="ab-book mk-row">
+          <a class="ts-thumb" href={TS.url} {...away(TS.url)}><img src={`${BASE}${TS.shots.hero}`} alt="Think Space 的首頁" width="1400" height="909" loading="lazy" /></a>
+          <div>
+            <h3>{TS.name}</h3>
+            <p class="ab-by">閱讀與思考的工作區・網頁</p>
+            <p class="ab-blurb">{TS.blurb}</p>
+            <ul class="ab-steps">{TS.steps.map(([k, v]) => <li><b>{k}</b><span>{v}</span></li>)}</ul>
+            <div class="ab-acts">
+              <a class="ab-buy" href={TS.url} {...away(TS.url)}>試玩看看 ↗</a>
+              <a class="ab-more" href={`${BASE}${TS.post}`}>讀開發紀錄</a>
+              <a class="ab-more" href={TS.github} {...away(TS.github)}>GitHub ↗</a>
+            </div>
+            <p class="ab-note">{TS.note}</p>
+          </div>
         </div>
-        <p class="ab-note">{TS.note}</p>
+        <div class="ab-book mk-row">
+          <a class="lo-phone" href={LO.url} {...away(LO.url)}><img src={`${BASE}${LO.screens[0]}`} alt="Lorescape 首頁：兩天一夜旅程的照片和時間軸" width="390" height="844" loading="lazy" /></a>
+          <div>
+            <h3>{LO.name}</h3>
+            <p class="ab-by">{LO.kind}・iOS、Android</p>
+            <p class="ab-blurb">{LO.blurb}</p>
+            <ul class="ab-steps">{LO.steps.map(([k, v]) => <li><b>{k}</b><span>{v}</span></li>)}</ul>
+            <div class="ab-acts">
+              <a class="ab-buy" href={LO.ios} {...away(LO.ios)}>App Store ↗</a>
+              <a class="ab-buy ghost" href={LO.android} {...away(LO.android)}>Google Play ↗</a>
+              <a class="ab-more" href={LO.url} {...away(LO.url)}>官網</a>
+              <a class="ab-more" href={LO.github} {...away(LO.github)}>GitHub ↗</a>
+            </div>
+            <p class="ab-note">{LO.note}</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="ab-sec ts-v" data-v="b" aria-labelledby="ab-tool-b">
-      <h2 id="ab-tool-b"><i aria-hidden="true"></i>我做的工具</h2>
-      <div class="ab-book ts-b">
-        <a class="ts-thumb" href={TS.url} {...away(TS.url)}><img src={`${BASE}${TS.shots.hero}`} alt="Think Space 的首頁" width="1400" height="909" loading="lazy" /></a>
-        <div>
-          <h3>{TS.name}</h3>
-          <p class="ab-by">{TS.motto.join(' → ')}</p>
-          <p class="ab-blurb">{TS.blurb}</p>
-          <ul class="ab-steps">{TS.steps.map(([k, v]) => <li><b>{k}</b><span>{v}</span></li>)}</ul>
-          <div class="ab-acts">
-          <a class="ab-buy" href={TS.url} {...away(TS.url)}>試玩看看 ↗</a>
-          <a class="ab-more" href={`${BASE}${TS.post}`}>讀開發紀錄</a>
-        </div>
-        <p class="ab-note">{TS.note}</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="ab-sec ts-v" data-v="c" aria-labelledby="ab-tool-c">
-      <h2 id="ab-tool-c"><i aria-hidden="true"></i>我做的工具</h2>
-      <div class="ts-c">
-        <h3>{TS.name}</h3>
-        <p class="ab-by">{TS.motto.join(' → ')}</p>
-        <p class="ab-blurb">{TS.blurb}</p>
-        <ol class="ts-panels">
-          {TS.panels.map(([shot, k, v]) => (
-            <li>
-              <div class="ts-pic"><img src={`${BASE}${TS.shots[shot]}`} alt="" loading="lazy" /></div>
-              <p><b>{k}</b><span>{v}</span></p>
-            </li>
-          ))}
-        </ol>
-        <div class="ab-acts">
-          <a class="ab-buy" href={TS.url} {...away(TS.url)}>試玩看看 ↗</a>
-          <a class="ab-more" href={`${BASE}${TS.post}`}>讀開發紀錄</a>
-        </div>
-        <p class="ab-note">{TS.note}</p>
+    <section class="ab-sec mk-v" data-v="2" aria-labelledby="ab-made-2">
+      <h2 id="ab-made-2"><i aria-hidden="true"></i>我做的產品</h2>
+      <div class="mk-cards">
+        <article class="mk-card">
+          <a class="mk-pic ts" href={TS.url} {...away(TS.url)}><img src={`${BASE}${TS.shots.hero}`} alt="Think Space 的首頁" width="1400" height="909" loading="lazy" /></a>
+          <div class="mk-body">
+            <h3>{TS.name}</h3>
+            <p class="ab-by">閱讀與思考的工作區・網頁</p>
+            <p class="ab-blurb">{TS.blurb}</p>
+            <div class="ab-acts">
+              <a class="ab-buy" href={TS.url} {...away(TS.url)}>試玩看看 ↗</a>
+              <a class="ab-more" href={`${BASE}${TS.post}`}>讀開發紀錄</a>
+              <a class="ab-more" href={TS.github} {...away(TS.github)}>GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+        <article class="mk-card">
+          <a class="mk-pic lo" href={LO.url} {...away(LO.url)}>
+            {LO.screens.map((src) => <img src={`${BASE}${src}`} alt="" width="390" height="844" loading="lazy" />)}
+          </a>
+          <div class="mk-body">
+            <h3>{LO.name}</h3>
+            <p class="ab-by">{LO.kind}・iOS、Android</p>
+            <p class="ab-blurb">{LO.blurb}</p>
+            <div class="ab-acts">
+              <a class="ab-buy" href={LO.ios} {...away(LO.ios)}>App Store ↗</a>
+              <a class="ab-buy ghost" href={LO.android} {...away(LO.android)}>Google Play ↗</a>
+              <a class="ab-more" href={LO.url} {...away(LO.url)}>官網</a>
+              <a class="ab-more" href={LO.github} {...away(LO.github)}>GitHub ↗</a>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
     <script is:inline>
-      (() => { const v = new URLSearchParams(location.search).get('v') || 'a'; document.querySelectorAll('.ts-v').forEach((e) => { if (e.dataset.v !== v) e.remove(); }); })();
+      (() => { const v = new URLSearchParams(location.search).get('v') || '1'; document.querySelectorAll('.mk-v').forEach((e) => { if (e.dataset.v !== v) e.remove(); }); })();
     </script>
 
     <section class="ab-sec" aria-labelledby="ab-ironman">
@@ -226,25 +243,31 @@ const TS = THINK_SPACE;
   .ab-more:hover { color: var(--sun); text-decoration-color: currentColor; }
   .ab-note { margin: 14px 0 0; font-size: 13px; line-height: 1.7; color: var(--muted); }
 
-  /* A: the page's picture, wide, above the words */
-  .ts-a h3, .ts-c h3 { margin: 0 0 8px; font-size: 22px; font-weight: 600; line-height: 1.45; letter-spacing: 0.04em; color: var(--ink); }
-  .ts-a, .ts-c { color: var(--ink); min-width: 0; }
-  .ts-shot { display: block; margin: 0 0 26px; border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px rgba(44, 43, 40, 0.12), 0 14px 32px rgba(44, 43, 40, 0.16); }
-  .ts-shot img { display: block; width: 100%; height: auto; }
+  /* the things he made, one under another like the book (?v=1) */
+  .mk-rows { display: grid; gap: 40px; }
+  .mk-row + .mk-row { padding-top: 40px; border-top: 1px dashed rgba(44, 43, 40, 0.18); }
+  .mk-row h3 { letter-spacing: 0.04em; }
+  .ts-thumb, .lo-phone { flex: none; display: block; overflow: hidden; box-shadow: 0 8px 20px rgba(44, 43, 40, 0.18); }
+  .ts-thumb { width: 240px; border-radius: 8px; }
+  .lo-phone { width: 140px; margin: 0 50px; border-radius: 20px; border: 5px solid var(--ink); }
+  .ts-thumb img, .lo-phone img, .mk-pic img { display: block; width: 100%; height: auto; filter: grayscale(0.85) sepia(0.25) contrast(0.95); transition: filter 0.4s; }
+  .ts-thumb:hover img, .lo-phone:hover img, .mk-pic:hover img, .ts-thumb:focus-visible img, .lo-phone:focus-visible img, .mk-pic:focus-visible img { filter: none; }
+  .ab-buy.ghost { color: var(--ink); background: transparent; box-shadow: inset 0 0 0 1px var(--ink); }
+  .ab-buy.ghost:hover { color: var(--plaster); background: var(--sun); box-shadow: none; }
 
-  /* B: a small picture where the book has its cover, faded to ink until pointed at */
-  .ts-thumb { flex: none; display: block; width: 240px; border-radius: 8px; overflow: hidden; box-shadow: 0 8px 20px rgba(44, 43, 40, 0.18); }
-  .ts-thumb img { display: block; width: 100%; height: auto; filter: grayscale(0.85) sepia(0.25) contrast(0.95); transition: filter 0.4s; }
-  .ts-thumb:hover img, .ts-thumb:focus-visible img { filter: none; }
-  .ts-b h3 { letter-spacing: 0.04em; }
-
-  /* C: three pictures, one for each step */
-  .ts-panels { list-style: none; margin: 4px 0 26px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  .ts-pic { aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: #e8eff8; box-shadow: 0 0 0 1px rgba(44, 43, 40, 0.1), 0 6px 16px rgba(44, 43, 40, 0.12); }
-  .ts-pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left top; }
-  .ts-panels p { display: flex; align-items: baseline; gap: 10px; margin: 12px 0 0; }
-  .ts-panels b { flex: none; display: inline-grid; place-items: center; width: 26px; height: 26px; font-size: 13px; font-weight: 400; color: #fbfaf7; background: var(--sun); border-radius: 50%; }
-  .ts-panels span { font-size: 14px; line-height: 1.7; }
+  /* the things he made, two cards side by side (?v=2) */
+  .mk-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .mk-card { display: flex; flex-direction: column; min-width: 0; background: rgba(250, 249, 246, 0.8); border: 1px solid rgba(44, 43, 40, 0.16); border-radius: 14px; overflow: hidden; color: var(--ink); }
+  .mk-pic { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: #e3e0d8; }
+  .mk-pic.ts img { height: 100%; object-fit: cover; object-position: center top; }
+  .mk-pic.lo { display: flex; justify-content: center; align-items: flex-start; gap: 10px; padding: 18px 14px 0; box-sizing: border-box; }
+  .mk-pic.lo img { width: 29%; border-radius: 12px 12px 0 0; border: 3px solid var(--ink); border-bottom: 0; }
+  .mk-body { flex: 1; display: flex; flex-direction: column; padding: 22px 22px 24px; }
+  .mk-body h3 { margin: 0 0 6px; font-size: 20px; font-weight: 600; letter-spacing: 0.04em; color: var(--ink); }
+  .mk-body .ab-blurb { flex: 1; font-size: 15px; }
+  .mk-body .ab-acts { gap: 10px 12px; }
+  .mk-body .ab-buy { height: 36px; padding: 0 14px; font-size: 14px; }
+  .mk-body .ab-more { font-size: 14px; }
 
   /* the Ironman runs and the talks */
   .ab-list { list-style: none; margin: 0; padding: 0; }
@@ -307,7 +330,7 @@ const TS = THINK_SPACE;
     .ab-y { font-size: 22px; }
     .ab-r { grid-column: 2; justify-self: start; }
     .ts-thumb { width: 100%; }
-    .ts-panels { grid-template-columns: minmax(0, 1fr); }
-    .ts-pic { aspect-ratio: 16 / 9; }
+    .lo-phone { margin: 0 auto; }
+    .mk-cards { grid-template-columns: minmax(0, 1fr); }
   }
 </style>

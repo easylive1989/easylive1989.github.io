@@ -44,6 +44,7 @@ export const THINK_SPACE = {
     ['寫', '草擬部落格文章，用白板和同事分享'],
   ] as [string, string][],
   url: 'https://thinkspace.page/',
+  github: 'https://github.com/easylive1989/think-space',
   note: '不用登入就能試玩；原始碼在 GitHub 公開，想要一份自己的，歡迎跟我索取邀請。',
   /** Pictures of it, taken from its page thinkspace.page, under public/ */
   shots: {
@@ -59,6 +60,29 @@ export const THINK_SPACE = {
     ['ai', '理', '讓 AI 讀你的白板，幫你分類整理'],
   ] as ['read' | 'board' | 'ai', string, string][],
   post: '4b3ce25e/b4f7e828-8416-46f5-ad36-551cbdb07908/',
+};
+
+/**
+ * Lorescape 讀景, his travel journal app: record a place with one tap and a photo, sort it out at home, and listen to
+ * an AI guide to the sight in front of you. Words from its own page, lorescape.app/zh (the lorescape repo's landing/).
+ * The pictures are its screens from that page (the temple photo in them: Outlookxp, CC BY-SA 4.0, Wikimedia Commons).
+ */
+export const LORESCAPE = {
+  name: 'Lorescape 讀景',
+  kind: '旅遊紀錄 App',
+  blurb: '下一次出門，從這裡開始記。到一個地方，按一下、拍照，就記好了；照片和心得，回家再慢慢整理，整趟旅程自動排成時間軸。',
+  steps: [
+    ['記', '到一個地方按一下「記下這裡」，地名自動填好'],
+    ['理', '回家再挑照片、寫心得，旅程排成時間軸'],
+    ['聽', '眼前景點的 AI 語音導覽，每天免費一個'],
+  ] as [string, string][],
+  url: 'https://lorescape.app/zh',
+  ios: 'https://apps.apple.com/tw/app/%E8%AE%80%E6%99%AF/id6751904060',
+  android: 'https://play.google.com/store/apps/details?id=com.paulchwu.instantexplore&hl=zh_TW',
+  github: 'https://github.com/easylive1989/lorescape',
+  note: '免費，不用先註冊。',
+  /** 390 × 844 each, under public/ */
+  screens: ['assets/lorescape/home.webp', 'assets/lorescape/story.webp', 'assets/lorescape/trip.webp'],
 };
 
 /** The iThome Ironman runs, oldest first: [year, result, series, url, took a prize]. */
