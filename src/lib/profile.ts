@@ -44,7 +44,20 @@ export const THINK_SPACE = {
     ['寫', '草擬部落格文章，用白板和同事分享'],
   ] as [string, string][],
   url: 'https://thinkspace.page/',
-  note: '試玩的是簡化版；正式版目前只開放邀請，想試用的朋友歡迎聯絡我。',
+  note: '不用登入就能試玩；原始碼在 GitHub 公開，想要一份自己的，歡迎跟我索取邀請。',
+  /** Pictures of it, taken from its page thinkspace.page, under public/ */
+  shots: {
+    hero: 'assets/think-space/hero.webp',
+    read: 'assets/think-space/read.webp',
+    board: 'assets/think-space/board.webp',
+    ai: 'assets/think-space/ai.webp',
+  },
+  /** what the three pictures show, for the three-picture layout */
+  panels: [
+    ['read', '讀', '讀到好句子，點一下畫線留住'],
+    ['board', '想', '一個主題一塊白板，卡片到處都能引用'],
+    ['ai', '理', '讓 AI 讀你的白板，幫你分類整理'],
+  ] as ['read' | 'board' | 'ai', string, string][],
   post: '4b3ce25e/b4f7e828-8416-46f5-ad36-551cbdb07908/',
 };
 
