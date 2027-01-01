@@ -44,9 +44,11 @@ const away = (url: string) => (url.startsWith('mailto:') ? {} : { target: '_blan
       <ul class="ab-made">
         {MADE.map((m) => (
           <li>
-            <img src={`${BASE}${m.icon}`} alt="" width="64" height="64" loading="lazy" />
-            <div>
-              <h3><a href={m.url} {...away(m.url)}>{m.name} ↗</a></h3>
+            <a class:list={['ab-made-pic', { phones: m.shots.length > 1 }]} href={m.url} {...away(m.url)} aria-label={m.alt}>
+              {m.shots.map((src) => <img src={`${BASE}${src}`} alt="" loading="lazy" />)}
+            </a>
+            <div class="ab-made-body">
+              <h3><img src={`${BASE}${m.icon}`} alt="" width="28" height="28" loading="lazy" /><a href={m.url} {...away(m.url)}>{m.name} ↗</a></h3>
               <p>{m.line}</p>
               <p class="ab-made-links"><a href={m.url} {...away(m.url)}>官網</a><a href={m.github} {...away(m.github)}>GitHub</a></p>
             </div>
@@ -159,12 +161,20 @@ const away = (url: string) => (url.startsWith('mailto:') ? {} : { target: '_blan
   }
   .ab-buy:hover { color: var(--plaster); background: var(--sun); }
 
-  /* what he made: an icon, the name, one line, and where to read more */
-  .ab-made { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 28px; }
-  .ab-made li { display: flex; align-items: flex-start; gap: 16px; min-width: 0; }
-  .ab-made img { flex: none; width: 56px; height: 56px; border-radius: 14px; box-shadow: 0 0 0 1px rgba(44, 43, 40, 0.12), 0 4px 10px rgba(44, 43, 40, 0.12); }
-  .ab-made div { min-width: 0; }
-  .ab-made h3 { margin: 2px 0 4px; font-size: 18px; font-weight: 600; line-height: 1.4; }
+  /* what he made: a big picture of each, then its name, one line, and where to read more */
+  .ab-made { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .ab-made li { display: flex; flex-direction: column; min-width: 0; }
+  .ab-made-pic { display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 12px; background: #e3e0d8; box-shadow: 0 0 0 1px rgba(44, 43, 40, 0.1), 0 10px 24px rgba(44, 43, 40, 0.14); }
+  .ab-made-pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; transition: filter 0.4s; }
+  .ab-made-pic.phones { display: flex; justify-content: center; gap: 4%; padding: 6% 5% 0; box-sizing: border-box; }
+  .ab-made-pic.phones img { width: 28%; height: auto; border: 3px solid var(--ink); border-bottom: 0; border-radius: 14px 14px 0 0; }
+  @media (hover: hover) {
+    .ab-made-pic img { filter: grayscale(0.85) sepia(0.25) contrast(0.95); }
+    .ab-made-pic:hover img, .ab-made-pic:focus-visible img { filter: none; }
+  }
+  .ab-made-body { padding: 16px 2px 0; }
+  .ab-made h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; font-size: 18px; font-weight: 600; line-height: 1.4; }
+  .ab-made h3 img { flex: none; width: 28px; height: 28px; border-radius: 7px; box-shadow: 0 0 0 1px rgba(44, 43, 40, 0.12); }
   .ab-made h3 a { text-decoration: none; }
   .ab-made p { margin: 0; font-size: 14px; line-height: 1.7; color: var(--muted); }
   .ab-made .ab-made-links { display: flex; gap: 14px; margin-top: 6px; font-size: 13px; letter-spacing: 0.06em; }

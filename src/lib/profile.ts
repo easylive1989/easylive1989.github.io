@@ -34,11 +34,14 @@ export const MY_BOOK = {
  * What he made, for the about page: each with its icon, one line, and where to read more (its own page and GitHub).
  * Think Space's words from its page thinkspace.page, Lorescape's from lorescape.app/zh; the icons are theirs, under public/.
  */
-export const MADE: { name: string; line: string; icon: string; url: string; github: string }[] = [
+export const MADE: { name: string; line: string; icon: string; shots: string[]; alt: string; url: string; github: string }[] = [
   {
     name: 'Think Space',
     line: '閱讀與思考的工作區：讀進來的東西，在白板上長成想法。',
     icon: 'assets/think-space/icon.png',
+    /** its page's opening, 1400 × 909 */
+    shots: ['assets/think-space/hero.webp'],
+    alt: 'Think Space 的首頁：讀進來的東西，在白板上長成想法',
     url: 'https://thinkspace.page/',
     github: 'https://github.com/easylive1989/think-space',
   },
@@ -46,6 +49,9 @@ export const MADE: { name: string; line: string; icon: string; url: string; gith
     name: 'Lorescape 讀景',
     line: '旅遊紀錄 App：到一個地方，按一下、拍照，就記好了。',
     icon: 'assets/lorescape/icon.png',
+    /** three of its screens, 390 × 844 each (the temple photo in them: Outlookxp, CC BY-SA 4.0, Wikimedia Commons) */
+    shots: ['assets/lorescape/home.webp', 'assets/lorescape/story.webp', 'assets/lorescape/trip.webp'],
+    alt: 'Lorescape 的三個畫面：旅程時間軸、景點故事、旅程地圖',
     url: 'https://lorescape.app/zh',
     github: 'https://github.com/easylive1989/lorescape',
   },
