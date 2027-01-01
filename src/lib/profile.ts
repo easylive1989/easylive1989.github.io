@@ -39,7 +39,7 @@ export const MADE: { name: string; line: string; icon: string; shots: string[]; 
     name: 'Think Space',
     line: '閱讀與思考的工作區：讀進來的東西，在白板上長成想法。',
     icon: 'assets/think-space/icon.png',
-    /** its page's opening, 1400 × 909 */
+    /** its page's opening, 1400 × 735 */
     shots: ['assets/think-space/hero.webp'],
     alt: 'Think Space 的首頁：讀進來的東西，在白板上長成想法',
     url: 'https://thinkspace.page/',
@@ -49,9 +49,9 @@ export const MADE: { name: string; line: string; icon: string; shots: string[]; 
     name: 'Lorescape 讀景',
     line: '旅遊紀錄 App：到一個地方，按一下、拍照，就記好了。',
     icon: 'assets/lorescape/icon.png',
-    /** three of its screens, 390 × 844 each (the temple photo in them: Outlookxp, CC BY-SA 4.0, Wikimedia Commons) */
-    shots: ['assets/lorescape/home.webp', 'assets/lorescape/story.webp', 'assets/lorescape/trip.webp'],
-    alt: 'Lorescape 的三個畫面：旅程時間軸、景點故事、旅程地圖',
+    /** its page's share picture (og-zh.jpg), 1200 × 630; the forest path photo in it: Sanzzu, CC BY-SA 4.0, Wikimedia Commons */
+    shots: ['assets/lorescape/cover.webp'],
+    alt: 'Lorescape：下一次出門，從這裡開始記。旅遊紀錄 App',
     url: 'https://lorescape.app/zh',
     github: 'https://github.com/easylive1989/lorescape',
   },

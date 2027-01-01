@@ -44,8 +44,8 @@ const away = (url: string) => (url.startsWith('mailto:') ? {} : { target: '_blan
       <ul class="ab-made">
         {MADE.map((m) => (
           <li>
-            <a class:list={['ab-made-pic', { phones: m.shots.length > 1 }]} href={m.url} {...away(m.url)} aria-label={m.alt}>
-              {m.shots.map((src) => <img src={`${BASE}${src}`} alt="" loading="lazy" />)}
+            <a class="ab-made-pic" href={m.url} {...away(m.url)} aria-label={m.alt}>
+              <img src={`${BASE}${m.shots[0]}`} alt="" loading="lazy" />
             </a>
             <div class="ab-made-body">
               <h3><img src={`${BASE}${m.icon}`} alt="" width="28" height="28" loading="lazy" /><a href={m.url} {...away(m.url)}>{m.name} ↗</a></h3>
@@ -164,14 +164,9 @@ const away = (url: string) => (url.startsWith('mailto:') ? {} : { target: '_blan
   /* what he made: a big picture of each, then its name, one line, and where to read more */
   .ab-made { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
   .ab-made li { display: flex; flex-direction: column; min-width: 0; }
-  .ab-made-pic { display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 12px; background: #e3e0d8; box-shadow: 0 0 0 1px rgba(44, 43, 40, 0.1), 0 10px 24px rgba(44, 43, 40, 0.14); }
-  .ab-made-pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; transition: filter 0.4s; }
-  .ab-made-pic.phones { display: flex; justify-content: center; gap: 4%; padding: 6% 5% 0; box-sizing: border-box; }
-  .ab-made-pic.phones img { width: 28%; height: auto; border: 3px solid var(--ink); border-bottom: 0; border-radius: 14px 14px 0 0; }
-  @media (hover: hover) {
-    .ab-made-pic img { filter: grayscale(0.85) sepia(0.25) contrast(0.95); }
-    .ab-made-pic:hover img, .ab-made-pic:focus-visible img { filter: none; }
-  }
+  .ab-made-pic { display: block; aspect-ratio: 40 / 21; overflow: hidden; border-radius: 12px; background: #e3e0d8; box-shadow: 0 0 0 1px rgba(44, 43, 40, 0.1), 0 10px 24px rgba(44, 43, 40, 0.14); }
+  .ab-made-pic img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+  .ab-made-pic:hover img, .ab-made-pic:focus-visible img { transform: scale(1.03); }
   .ab-made-body { padding: 16px 2px 0; }
   .ab-made h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; font-size: 18px; font-weight: 600; line-height: 1.4; }
   .ab-made h3 img { flex: none; width: 28px; height: 28px; border-radius: 7px; box-shadow: 0 0 0 1px rgba(44, 43, 40, 0.12); }
