@@ -30,6 +30,24 @@ export const MY_BOOK = {
   },
 };
 
+/**
+ * Think Space, the reading and thinking workspace he built (with Claude) to replace Readwise + Heptabase, where this
+ * blog's posts are written too. Words from his post 「Think Space 開發紀錄」; `post` is that post on this blog.
+ */
+export const THINK_SPACE = {
+  name: 'Think Space',
+  motto: ['閱讀', '思考', '寫作'] as [string, string, string],
+  blurb: '在 Readwise、Heptabase、Obsidian 之間換來換去之後，請 Claude 幫我做的一站式工具：讀進來、整理好、再寫出去。這個部落格的文章也都是在這裡寫的。',
+  steps: [
+    ['讀', 'RSS 訂閱、網頁截取、Podcast 逐字稿'],
+    ['想', '白板、心智圖、系統循環圖，加上 AI 幫忙問答與搜尋'],
+    ['寫', '草擬部落格文章，用白板和同事分享'],
+  ] as [string, string][],
+  url: 'https://thinkspace.page/',
+  note: '試玩的是簡化版；正式版目前只開放邀請，想試用的朋友歡迎聯絡我。',
+  post: '4b3ce25e/b4f7e828-8416-46f5-ad36-551cbdb07908/',
+};
+
 /** The iThome Ironman runs, oldest first: [year, result, series, url, took a prize]. */
 export const IRONMAN: [string, string, string, string, boolean][] = [
   ['2020', '鐵人練成', '在 Kata 中尋找 Clean Code', 'https://ithelp.ithome.com.tw/users/20129825/ironman/3440?page=1', false],
